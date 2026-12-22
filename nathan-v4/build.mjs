@@ -51,10 +51,10 @@ const screen = (p, root) => `<section class="frame enter"${p.video ? ` data-play
 const gallery = (names, root) => `<section class="gallery enter">${names.map(d => `<figure class="gallery__${d}">${picture(d, root, '', site.drawings[d].alt)}</figure>`).join('')}</section>`;
 const playLink = p => `<a class="play" href="${esc(p.video)}"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="37"/><path d="M32 24l26 16-26 16z"/></svg><span>Watch on ${player(p.video).on}</span></a>`;
 
-function page({ file, root, title, nav = '', colors, description, body, framed = false }) {
+function page({ file, root, title, nav = '', colors, description, body }) {
   const heading = title ? `${title} · ${site.name}` : site.name;
   const html = `<!DOCTYPE html>
-<html lang="en" class="${[mood(colors.bg), framed && 'framed'].filter(Boolean).join(' ')}" style="${vars(colors)}">
+<html lang="en" class="${mood(colors.bg)}" style="${vars(colors)}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -100,7 +100,7 @@ ${menu(root).map(([href, text, id, look]) => `      <span class="magnet"><a clas
     </nav>
   </header>
 
-  <main id="page" tabindex="-1" data-nav="${nav}" data-framed="${framed ? 'yes' : ''}" data-bg="${colors.bg}" data-fg="${colors.fg}" data-light="${colors.light}" data-pop="${colors.pop}">
+  <main id="page" tabindex="-1" data-nav="${nav}" data-bg="${colors.bg}" data-fg="${colors.fg}" data-light="${colors.light}" data-pop="${colors.pop}">
 ${body}
   </main>
 
@@ -196,7 +196,6 @@ items.forEach((p, i) => {
     : screen(p, '..');
   page({
     file: `works/${p.slug}.html`, root: '..', title: p.title, nav: p.group, colors: p, description: `${p.title}, by ${site.name}.`,
-    framed: p.kind === 'photos',
     body: `<section class="case ${p.kind === 'art' ? 'case--art' : p.kind ? 'case--title' : 'case--film'} enter">
   ${p.kind && p.kind !== 'art' ? '' : `<div class="case__art">${p.kind === 'art' ? picture(p.drawings[0], '..', 'case__piece', site.drawings[p.drawings[0]].alt) : popups(p, '..')}</div>`}
   <div class="case__intro">
