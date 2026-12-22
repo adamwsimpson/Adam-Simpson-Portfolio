@@ -12,11 +12,13 @@ const contact = site.email ? { href: `mailto:${site.email}`, text: site.email } 
 
 const vars = c => `--bg:${c.bg};--fg:${c.fg};--light:${c.light};--pop:${c.pop}`;
 const ticker = text => `<div class="ticker" aria-hidden="true"><div class="ticker__inner"><span>${esc(text)}&nbsp;*&nbsp;</span></div></div>`;
-// Three slightly different wobbles. Swapping between them makes the lines "boil".
-const inks = [1, 2, 3].map(n => `<filter id="ink${n}" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".017 .024" numOctaves="2" seed="${n * 9}"/><feDisplacementMap in="SourceGraphic" scale="4.6" xChannelSelector="R" yChannelSelector="G"/></filter>`).join('');
-const mood = bg => bg === '#0B0B0B' ? 'night' : '';
+// Roughens the torn top edge of the end card.
+const torn = '<filter id="torn" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".017 .024" numOctaves="2" seed="18"/><feDisplacementMap in="SourceGraphic" scale="4.6" xChannelSelector="R" yChannelSelector="G"/></filter>';
+const mood = bg => ({ '#0B0B0B': 'night', '#FFFFFF': 'day' })[bg] || '';
 const mark = cls => `<svg class="${cls}" viewBox="-10 -10 1235 1100" aria-hidden="true"><use href="#logo"/></svg>`;
-const popups = (p, root) => `<span class="popups" aria-hidden="true"><img class="popup popup--wizard" src="${root}/assets/img/wizard.webp" width="1020" height="675" alt="">${p.juice ? `<img class="popup popup--juice" src="${root}/assets/img/juice.webp" width="482" height="813" alt="">` : ''}</span>`;
+// Each project gets its own arrangement, so the drawings land at different heights down the list.
+const spots = new Map(['pair', 'solo'].flatMap(k => items.filter(p => !!p.juice === (k === 'pair')).map((p, i) => [p.slug, `${k}-${i % 4 + 1}`])));
+const popups = (p, root) => `<span class="popups popups--${spots.get(p.slug)}" aria-hidden="true"><img class="popup popup--wizard" src="${root}/assets/img/wizard.webp" width="1020" height="675" alt="">${p.juice ? `<img class="popup popup--juice" src="${root}/assets/img/juice.webp" width="482" height="813" alt="">` : ''}</span>`;
 const row = (p, i, root) => `<a class="row" href="${root}/works/${p.slug}.html" style="--row-bg:${p.bg};--row-fg:${p.fg};--i:${i}">
   <span class="row__tint"></span>
   <span class="row__lead"><span class="row__num">${numbers.get(p.slug)}</span><span class="row__emoji" aria-hidden="true">${p.emoji}</span></span>
@@ -46,7 +48,7 @@ function page({ file, root, title, nav = '', colors, description, body }) {
 <meta name="theme-color" content="${colors.bg}">
 <link rel="icon" href="${root}/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${root}/assets/fonts/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="${root}/assets/fonts/caveat-brush.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${root}/assets/fonts/belleza.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}/assets/css/site.css">
 <link rel="stylesheet" href="${root}/assets/css/drawn.css">
 <link rel="stylesheet" href="${root}/assets/css/film.css">
@@ -64,7 +66,7 @@ function page({ file, root, title, nav = '', colors, description, body }) {
 </script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">${inks}<path id="logo" fill-rule="evenodd" d="${logo}"/></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">${torn}<path id="logo" fill-rule="evenodd" d="${logo}"/></svg>
 <a class="skip" href="#page">Skip to content</a>
 <div class="intro-screen" aria-hidden="true">${mark('logo intro-screen__logo')}<span class="intro-screen__hey">hey</span></div>
 <div class="progress" aria-hidden="true"><i></i></div>

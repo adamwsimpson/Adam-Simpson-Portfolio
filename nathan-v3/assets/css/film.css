@@ -27,26 +27,27 @@
   mask: radial-gradient(circle 8px at 0 50%, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 8px at 100% 50%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat;
   transition: rotate .3s var(--spring), scale .3s var(--spring);
 }
+.day .ticket { background: #f6df33; }
 .night .ticket { background: var(--pop); color: #0b0b0b; }
 .ticket:hover { rotate: -2deg; scale: 1.05; }
-.ticket__stub { font: 17px/1 "Gochi Hand", cursive; padding: 20px 14px 20px 22px; border-right: 2px dashed currentColor; }
-.ticket__name { font: 25px/1 "Caveat Brush", cursive; padding: 0 26px 0 14px; }
+.ticket__stub { font: italic 17px/1 Belleza, serif; padding: 20px 14px 20px 22px; border-right: 2px dashed currentColor; }
+.ticket__name { font: 22px/1 Belleza, serif; padding: 0 26px 0 14px; }
 
 /* ---------- end card ---------- */
 .foot { --card: var(--fg); --on: #fff; --shade: var(--pop); position: relative; margin: clamp(170px, 19vw, 290px) calc(var(--gutter) * -1) 0; padding: clamp(34px, 4.6vw, 70px) var(--gutter) 30px; color: var(--on); isolation: isolate; }
 .night .foot { --card: #f2b51d; --on: #0b0b0b; --shade: #0b0b0b; }
 /* solid card, with only its top edge torn by hand */
 .foot { background: linear-gradient(var(--card), var(--card)) 0 100% / 100% calc(100% - 9px) no-repeat; }
-.foot::before { content: ""; position: absolute; inset: 0 0 auto -4px; height: 26px; z-index: -1; background: var(--card); filter: url(#ink2); }
+.foot::before { content: ""; position: absolute; inset: 0 0 auto -4px; height: 26px; z-index: -1; background: var(--card); filter: url(#torn); }
 .foot__wizard { position: absolute; right: calc(var(--gutter) - 8px); top: 0; width: min(43%, 520px); height: auto; translate: 0 -56%; rotate: 3deg; }
 .foot__lead {
   font: clamp(70px, 10vw, 156px)/1.02 "Bagel Fat One", "Arial Rounded MT Bold", sans-serif; color: #fff; -webkit-text-stroke: clamp(5px, .6vw, 9px) var(--ink); paint-order: stroke fill;
   text-shadow: -2px 1px 0 var(--shade), -4px 2px 0 var(--shade), -6px 3px 0 var(--shade), -8px 4px 0 var(--shade), -10px 5px 0 var(--shade), -12px 7px 0 var(--shade); padding-left: 10px;
 }
 .foot__row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 18px; }
-.foot__mail { font-size: clamp(30px, 3.6vw, 52px); line-height: 1.15; text-decoration: underline wavy 2px var(--shade); text-underline-offset: .16em; transition: transform .3s var(--spring); transform-origin: left; }
+.foot__mail { font: clamp(28px, 3.4vw, 48px)/1.15 Belleza, serif; text-decoration: underline wavy 2px var(--shade); text-underline-offset: .16em; transition: transform .3s var(--spring); transform-origin: left; }
 .foot__mail:hover { transform: skewX(-10deg); }
-.side__copy { position: relative; font: 21px/1 "Caveat Brush", cursive; border: 1px solid currentColor; border-radius: 99px; padding: 10px 17px; }
+.side__copy { position: relative; font: 19px/1.2 Belleza, serif; border: 1px solid currentColor; border-radius: 99px; padding: 10px 17px; }
 .side__tip { position: absolute; left: calc(100% + 10px); top: 50%; translate: 0 -50%; white-space: nowrap; opacity: 0; transform: translateX(-10px); transition: .25s var(--spring); pointer-events: none; }
 .side__tip.on { opacity: 1; transform: none; }
 .foot__links { display: flex; flex-wrap: wrap; gap: 4px 22px; list-style: none; padding: 0; margin-top: clamp(26px, 3.4vw, 52px); }
@@ -67,7 +68,7 @@
   .top .logo { width: 84px; }
     .top__nav { flex-wrap: wrap; }
   .top__nav { gap: 5px; }
-  .top .pill { padding: 5px 11px; font-size: 20px; min-height: 40px; }
+  .top .pill { padding: 5px 12px; font-size: 18px; min-height: 40px; }
   .ticket { margin: 4px 0 0; }
   .foot__wizard { width: 62%; translate: 0 -72%; right: 4px; }
   .foot { margin-top: 200px; }
