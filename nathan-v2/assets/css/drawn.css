@@ -79,7 +79,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 2; background: u
 
 /* ---------- cursor: a ring that turns into his gold sparkle ---------- */
 .cursor i { border-width: var(--line); }
-.cursor.dot i { width: 34px; height: 50px; margin: -25px -17px; border-color: transparent; border-radius: 0; background: url(../img/spark-1.webp) center / contain no-repeat; animation: jig .5s steps(1) infinite; }
+.cursor.dot i { width: 34px; height: 50px; margin: -25px -17px; border-color: transparent; border-radius: 0; background: url(../img/spark-1.webp) center / contain no-repeat; transition: width .22s, height .22s, margin .22s; animation: jig .5s steps(1) infinite; }
 .cursor.dot.down i { width: 44px; height: 64px; margin: -32px -22px; }
 .doodle { position: fixed; z-index: 4000; width: auto; height: auto; max-width: 130px; pointer-events: none; }
 
