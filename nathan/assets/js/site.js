@@ -39,15 +39,26 @@
   }
 
   /* ---------- film strip: rolls with the page, one frame per project ---------- */
-  const reel = $('.film__roll'), narrow = matchMedia('(max-width: 767px)');
+  // On framed pages (Photos) the same film runs around all four sides, clockwise.
+  const narrow = matchMedia('(max-width: 767px)');
   const film = { at: 0, size: 1 };
-  const frames = [...reel.children];
-  for (let i = 0; i < 3; i++) reel.append(...frames.map(f => f.cloneNode(true)));
-  function measureFilm() { film.size = frames.length * frames[0][narrow.matches ? 'offsetWidth' : 'offsetHeight'] || 1; }
+  const strips = ['left', 'top', 'right', 'bottom'].map(side => {
+    const first = $('.film'), el = side === 'left' ? first : first.cloneNode(true);
+    if (side !== 'left') { el.classList.add(`film--${side}`); $('.shell').before(el); }
+    return { side, roll: el.firstElementChild };
+  });
+  const frames = strips[0].roll.children.length;
+  for (const { roll } of strips) { const set = [...roll.children]; for (let i = 0; i < 5; i++) roll.append(...set.map(f => f.cloneNode(true))); }
+  function measureFilm() { film.size = frames * strips[0].roll.firstElementChild[narrow.matches ? 'offsetWidth' : 'offsetHeight'] || 1; }
   function rollFilm(dt) {
     if (!calm.matches) film.at += dt * 0.012;
-    const d = -((film.at + scrollY * 0.45) % film.size);
-    reel.style.transform = narrow.matches ? `translateX(${d}px)` : `translateY(${d}px)`;
+    const gone = (film.at + scrollY * 0.45) % film.size, framed = root.classList.contains('framed');
+    for (const { side, roll } of strips) {
+      if (side !== 'left' && !framed) continue;
+      const flat = narrow.matches || side === 'top' || side === 'bottom';
+      const d = side === 'left' || side === 'bottom' ? -gone : gone - film.size;
+      roll.style.transform = `translate${flat ? 'X' : 'Y'}(${d}px)`;
+    }
   }
 
   /* ---------- cursor ring, shrinks to a dot on anything clickable ---------- */
@@ -65,7 +76,7 @@
   }, { passive: true });
   function paintCursor(target) {
     const hit = target.closest?.('a, button');
-    const row = target.closest?.('.row, .chips--big a, .film__cell');
+    const row = target.closest?.('.row, .chips--big a, .film__cell, .top .pill');
     cursor.classList.toggle('dot', !!hit);
     if (row) cursor.style.setProperty('--cur', getComputedStyle(row).getPropertyValue('--row-fg'));
     else cursor.style.removeProperty('--cur');
@@ -186,6 +197,7 @@
   });
 
   function dress() {
+    root.classList.toggle('framed', page.dataset.framed === 'yes');
     addPlayers();
     light(page.dataset.nav);
     setTicker();
@@ -230,7 +242,7 @@
 
     page.classList.add('wait');
     page.replaceChildren(...document.importNode(main, true).childNodes);
-    for (const key of ['nav', 'bg', 'fg', 'light', 'pop']) page.dataset[key] = main.dataset[key] || '';
+    for (const key of ['nav', 'framed', 'bg', 'fg', 'light', 'pop']) page.dataset[key] = main.dataset[key] || '';
     root.style.setProperty('--light', light);
     root.style.setProperty('--pop', pop);
     document.title = next.title;
@@ -241,6 +253,7 @@
 
     root.style.setProperty('--bg', bg);
     root.classList.toggle('night', bg === '#0B0B0B');
+    root.classList.toggle('day', bg === '#FFFFFF');
     $('meta[name=theme-color]').content = bg;
     burst.getContext('2d').clearRect(0, 0, burst.width, burst.height);
     paintCursor(document.elementFromPoint(pointer.x, pointer.y) || document.body);
@@ -284,7 +297,7 @@
   /* ---------- copy button ---------- */
   const copy = $('.side__copy'), tip = $('.side__tip');
   let tipTimer;
-  copy.addEventListener('click', async () => {
+  copy?.addEventListener('click', async () => {
     let ok = true;
     try { await navigator.clipboard.writeText(copy.dataset.copy); } catch (e) { ok = false; }
     tip.textContent = ok ? 'Copied!' : copy.dataset.copy;
