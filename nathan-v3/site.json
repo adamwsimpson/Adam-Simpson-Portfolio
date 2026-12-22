@@ -1,0 +1,207 @@
+{
+  "name": "Nathan Rosenstein",
+  "roles": [
+    "Director",
+    "Cinematographer",
+    "Editor"
+  ],
+  "note": "movie magic!",
+  "link": "https://www.nathanmr.com/",
+  "email": "",
+  "colors": {
+    "bg": "#FFFFFF",
+    "fg": "#0B0B0B",
+    "light": "#F6DF33",
+    "pop": "#F2B51D"
+  },
+  "about": {
+    "bg": "#0B0B0B",
+    "fg": "#FFFFFF",
+    "light": "#333333",
+    "pop": "#F2B51D"
+  },
+  "groups": [
+    {
+      "title": "Recent Work",
+      "items": [
+        {
+          "slug": "batido-de-fresa",
+          "title": "Batido de Fresa",
+          "emoji": "🎬🍓",
+          "tags": [
+            "Narrative + Music Video"
+          ],
+          "video": "",
+          "text": "",
+          "bg": "#F793AB",
+          "fg": "#0B0B0B",
+          "light": "#FFC6D3",
+          "pop": "#F2B51D",
+          "hover": {
+            "bg": "#FFE8EF",
+            "fg": "#C2174B"
+          }
+        },
+        {
+          "slug": "van-leeuwen-spec",
+          "juice": true,
+          "title": "Van Leeuwen Spec",
+          "emoji": "🎬🍦",
+          "tags": [
+            "Spec"
+          ],
+          "video": "",
+          "text": "",
+          "bg": "#F6DF33",
+          "fg": "#0B0B0B",
+          "light": "#FBEE8E",
+          "pop": "#2E97EE",
+          "hover": {
+            "bg": "#FFF8CC",
+            "fg": "#7D5C00"
+          }
+        },
+        {
+          "slug": "chessmate",
+          "title": "Chessmate",
+          "emoji": "🎥♟",
+          "tags": [
+            "Cinematography"
+          ],
+          "video": "",
+          "text": "",
+          "bg": "#83C032",
+          "fg": "#0B0B0B",
+          "light": "#BFE48A",
+          "pop": "#F2B51D",
+          "hover": {
+            "bg": "#DFFAEF",
+            "fg": "#00704F"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Cinematography",
+      "items": [
+        {
+          "slug": "bazoingos-bazingies",
+          "juice": true,
+          "title": "Bazoingo’s Bazingies",
+          "emoji": "🎥✨",
+          "tags": [
+            "Cinematography"
+          ],
+          "video": "",
+          "text": "",
+          "bg": "#F5823F",
+          "fg": "#0B0B0B",
+          "light": "#FFBE94",
+          "pop": "#F6DF33",
+          "hover": {
+            "bg": "#FFEEDD",
+            "fg": "#AF4400"
+          }
+        },
+        {
+          "slug": "luca",
+          "title": "Luca",
+          "emoji": "🎥🎞",
+          "tags": [
+            "Cinematography"
+          ],
+          "video": "",
+          "text": "",
+          "bg": "#9A7CDB",
+          "fg": "#0B0B0B",
+          "light": "#CDBCF3",
+          "pop": "#F2B51D",
+          "hover": {
+            "bg": "#F3E8FF",
+            "fg": "#7424CF"
+          }
+        },
+        {
+          "slug": "start-a-wave",
+          "juice": true,
+          "title": "Start A Wave",
+          "emoji": "🎥🌊",
+          "tags": [
+            "Cinematography"
+          ],
+          "video": "",
+          "text": "",
+          "bg": "#3A9FF2",
+          "fg": "#0B0B0B",
+          "light": "#9BD0FB",
+          "pop": "#F2B51D",
+          "hover": {
+            "bg": "#E4F1FF",
+            "fg": "#0A58C2"
+          }
+        },
+        {
+          "slug": "legit",
+          "title": "Legit",
+          "emoji": "🎥💯",
+          "tags": [
+            "Cinematography"
+          ],
+          "video": "",
+          "text": "",
+          "bg": "#F3B927",
+          "fg": "#0B0B0B",
+          "light": "#FADF92",
+          "pop": "#2E97EE",
+          "hover": {
+            "bg": "#EBFAD9",
+            "fg": "#386E00"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Stills + Art",
+      "items": [
+        {
+          "slug": "photos",
+          "title": "Photos",
+          "emoji": "📷🎞",
+          "tags": [
+            "Photography"
+          ],
+          "kind": "photos",
+          "text": "",
+          "bg": "#77D0D5",
+          "fg": "#0B0B0B",
+          "light": "#B9EBED",
+          "pop": "#F2B51D",
+          "hover": {
+            "bg": "#DDF8FA",
+            "fg": "#006A72"
+          }
+        },
+        {
+          "slug": "graphic-design-art",
+          "juice": true,
+          "title": "Graphic Design + Art",
+          "emoji": "🎨✏",
+          "tags": [
+            "Design",
+            "Art"
+          ],
+          "kind": "pictures",
+          "text": "",
+          "bg": "#F0675A",
+          "fg": "#0B0B0B",
+          "light": "#FFB0A6",
+          "pop": "#F6DF33",
+          "hover": {
+            "bg": "#FFE6F8",
+            "fg": "#AD1787"
+          }
+        }
+      ]
+    }
+  ]
+}
