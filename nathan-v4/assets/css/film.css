@@ -47,6 +47,8 @@
   font: clamp(70px, 10vw, 156px)/1.02 "Bagel Fat One", "Arial Rounded MT Bold", sans-serif; color: #fff; -webkit-text-stroke: clamp(5px, .6vw, 9px) var(--ink); paint-order: stroke fill;
   text-shadow: -2px 1px 0 var(--shade), -4px 2px 0 var(--shade), -6px 3px 0 var(--shade), -8px 4px 0 var(--shade), -10px 5px 0 var(--shade), -12px 7px 0 var(--shade); padding-left: 10px;
 }
+/* the Contact page already says it */
+.shell:has(#page[data-nav="contact"]) :is(.foot__lead, .foot__row) { display: none; }
 .foot__row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 18px; }
 .foot__mail { font: clamp(28px, 3.4vw, 48px)/1.15 Belleza, serif; text-decoration: underline wavy 2px var(--shade); text-underline-offset: .16em; transition: transform .3s var(--spring); transform-origin: left; }
 .foot__mail:hover { transform: skewX(-10deg); }

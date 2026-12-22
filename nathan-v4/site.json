@@ -29,7 +29,13 @@
         "start-a-wave",
         "chessmate",
         "wall-street-as-usual"
-      ]
+      ],
+      "file": "narrative-music-video.html",
+      "emoji": "🎬✨",
+      "bg": "#FFF8CC",
+      "fg": "#7D5C00",
+      "light": "#FFEE94",
+      "pop": "#FFCB05"
     },
     {
       "id": "cinematography",
@@ -40,14 +46,21 @@
         "luca",
         "start-a-wave",
         "legit"
-      ]
+      ],
+      "file": "cinematography.html",
+      "emoji": "🎥🎞",
+      "bg": "#E4F1FF",
+      "fg": "#0A58C2",
+      "light": "#C9E2FF",
+      "pop": "#3D9BFF"
     },
     {
       "id": "photos",
       "title": "Photos",
       "items": [
         "photos"
-      ]
+      ],
+      "file": "works/photos.html"
     },
     {
       "id": "art",
@@ -55,7 +68,13 @@
       "items": [
         "drawings",
         "nr-logo"
-      ]
+      ],
+      "file": "graphic-design-art.html",
+      "emoji": "🎨✏",
+      "bg": "#FFE6F8",
+      "fg": "#AD1787",
+      "light": "#FFC9EF",
+      "pop": "#FF66CC"
     }
   ],
   "drawings": {
@@ -364,5 +383,11 @@
       "link": "https://www.nathanmr.com/narrative-musicvideo"
     }
   },
-  "spotlight": "van-leeuwen-spec"
+  "spotlight": "van-leeuwen-spec",
+  "contact": {
+    "bg": "#DFFAEF",
+    "fg": "#00704F",
+    "light": "#B8F1DB",
+    "pop": "#1FCF98"
+  }
 }

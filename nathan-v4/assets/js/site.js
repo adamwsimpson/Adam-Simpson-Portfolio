@@ -188,7 +188,6 @@
   function dress() {
     addPlayers();
     light(page.dataset.nav);
-    watchSections();
     setTicker();
   }
 
@@ -202,23 +201,11 @@
     page.classList.remove('arrive');
   }
 
-  // Menu links point at the sections of the home page.
-  const spotFor = hash => { const el = document.getElementById(hash.slice(1)); return el ? clamp(el.getBoundingClientRect().top + scrollY - 28, 0, depth()) : 0; };
   const glideTo = to => { if (calm.matches) scrollTo(0, to); else Object.assign(scroll, { on: true, y: scrollY, to }); };
   const light = ids => $$('.pill[data-nav]').forEach(a => a.classList.toggle('on', ids.split(' ').includes(a.dataset.nav)));
-  // On the home page, the menu lights up the section you are looking at.
-  let spy;
-  function watchSections() {
-    spy?.disconnect();
-    spy = new IntersectionObserver(list => list.forEach(e => {
-      if (e.isIntersecting) light(e.target.id); else if ($(`.pill.on[data-nav="${e.target.id}"]`)) light('');
-    }), { rootMargin: `-80px 0px ${81 - innerHeight}px 0px` });
-    $$('.works', page).forEach(s => spy.observe(s));
-  }
 
   let keep, trip = 0, shown = clean(location.href);
   async function go(url, { x = innerWidth / 2, y = innerHeight / 2, push = true, top = 0 } = {}) {
-    const hash = push ? new URL(url).hash : '';
     const id = ++trip;
     let next, main;
     try { next = await load(url); main = $('#page', next); } catch (e) {}
@@ -248,7 +235,7 @@
     root.style.setProperty('--pop', pop);
     document.title = next.title;
     dress();
-    scrollTo({ top: hash ? spotFor(hash) : top, behavior: 'instant' });
+    scrollTo({ top, behavior: 'instant' });
     await filled;
     if (id !== trip) return;
 
@@ -281,7 +268,7 @@
     }
     if (!local(a) || location.protocol === 'file:') return;
     e.preventDefault();
-    if (same(a)) { glideTo(a.hash ? spotFor(a.hash) : 0); return; }
+    if (same(a)) { glideTo(0); return; }
     // Keyboard clicks have no position, so burst from the link itself.
     const r = a.getBoundingClientRect(), keyed = !e.clientX && !e.clientY;
     go(a.href, { x: keyed ? r.left + r.width / 2 : e.clientX, y: keyed ? r.top + r.height / 2 : e.clientY });
@@ -311,5 +298,5 @@
   arrive(root.classList.contains('intro') ? 1700 : 0);
   document.fonts?.ready.then(setTicker);
   let sizing;
-  addEventListener('resize', () => { clearTimeout(sizing); sizing = setTimeout(() => { setTicker(); measureFilm(); watchSections(); }, 150); });
+  addEventListener('resize', () => { clearTimeout(sizing); sizing = setTimeout(() => { setTicker(); measureFilm(); }, 150); });
 })();

@@ -9,7 +9,6 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const rows = site.groups.flatMap(g => g.items).map((slug, i) => ({ slug, number: i + 1 }));
 const spotlight = site.projects[site.spotlight];
 const items = [...new Set([...rows.map(r => r.slug), site.spotlight])].map(slug => ({ ...site.projects[slug], group: site.groups.filter(g => g.items.includes(slug)).map(g => g.id).join(' ') }));
-const sections = site.groups.map(g => ({ id: g.id, title: g.title }));
 const roles = `${site.roles[0]}, ${site.roles.slice(1, -1).map(r => r.toLowerCase()).join(', ')} and ${site.roles.at(-1).toLowerCase()}`;
 const contact = site.email ? { href: `mailto:${site.email}`, text: site.email } : { href: site.link, text: new URL(site.link).host.replace('www.', '') };
 
@@ -37,7 +36,8 @@ const row = (p, i, root, n = rows.find(r => r.slug === p.slug)?.number ?? 1) => 
 const tilts = [-7, -3, 2, 6, 3, -3, -6, -2, 4];
 const inColor = Object.keys(site.drawings).filter(k => site.drawings[k].color);
 const film = root => items.map((p, i) => `<a class="film__cell" tabindex="-1" href="${root}/works/${p.slug}.html" style="--row-bg:${p.bg};--row-fg:${p.fg}"><span>${p.still ? `<img class="film__still" src="${root}/assets/img/${esc(p.still)}" alt="">` : `<img src="${root}/assets/img/${site.drawings[inColor[i % inColor.length]].file}" style="rotate:${tilts[i % tilts.length]}deg" alt="">`}</span></a>`).join('');
-const menu = root => [...sections.map(s => [`${root}/index.html#${s.id}`, s.title, s.id]), [`${root}/about.html`, 'About', 'about'], ['#contact', 'Contact', 'contact']];
+// Every menu button opens a page of its own.
+const menu = root => [...site.groups.map(g => [`${root}/${g.file}`, g.title, g.id]), [`${root}/about.html`, 'About', 'about'], [`${root}/contact.html`, 'Contact', 'contact']];
 
 // "video" in site.json is the normal YouTube or Vimeo address. The player is added by site.js;
 // this link sits underneath, so the film can still be opened wherever players are blocked.
@@ -46,6 +46,9 @@ function player(url) {
   const id = youtube ? u.searchParams.get('v') || u.pathname.split('/').pop() : u.pathname.split('/').filter(Boolean)[0];
   return youtube ? { on: 'YouTube', src: `https://www.youtube-nocookie.com/embed/${id}?rel=0` } : { on: 'Vimeo', src: `https://player.vimeo.com/video/${id}?dnt=1` };
 }
+const watchLink = p => p.link ? `<a class="pill" href="${esc(p.link)}">${p.kind === 'photos' ? 'See them' : 'Watch it'} on nathanmr.com</a>` : '';
+const screen = p => `<section class="frame enter"${p.video ? ` data-player="${player(p.video).src}" data-title="${esc(p.title)}"` : ''}>${p.video ? playLink(p) : `<div><p>video goes here</p>${watchLink(p)}</div>`}</section>`;
+const gallery = (names, root) => `<section class="gallery enter">${names.map(d => `<figure class="gallery__${d}">${picture(d, root, '', site.drawings[d].alt)}</figure>`).join('')}</section>`;
 const playLink = p => `<a class="play" href="${esc(p.video)}"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="37"/><path d="M32 24l26 16-26 16z"/></svg><span>Watch on ${player(p.video).on}</span></a>`;
 
 function page({ file, root, title, nav = '', colors, description, body }) {
@@ -101,13 +104,13 @@ ${menu(root).map(([href, text, id]) => `      <span class="magnet"><a class="pil
 ${body}
   </main>
 
-  <footer class="foot" id="contact">
+  <footer class="foot">
     ${picture("wolf", root, "foot__rider")}
     <p class="foot__lead">Say hey!</p>
     <p class="foot__row"><a class="foot__mail" href="${contact.href}">${esc(contact.text)}</a>
       <button class="side__copy" type="button" data-copy="${esc(site.email || site.link)}">copy<span class="side__tip" role="status"></span></button></p>
     <ul class="foot__links">
-${menu(root).slice(0, -1).map(([href, text]) => `      <li><a href="${href}">${esc(text)}</a></li>`).join('\n')}
+${menu(root).map(([href, text]) => `      <li><a href="${href}">${esc(text)}</a></li>`).join('\n')}
     </ul>
     <p class="foot__end">© ${new Date().getFullYear()} ${esc(site.name)}</p>
   </footer>
@@ -128,7 +131,7 @@ page({
   body: `${ticker([site.name, ...site.roles].join(' * '))}
 <h1 class="sr">${esc(site.name)}: ${esc(roles.toLowerCase())}</h1>
 ${site.groups.map((g, n) => `<section class="works" id="${g.id}">
-  <div class="works__top enter"><h2 class="label">${esc(g.title)}</h2>${n ? '' : `<a class="ticket" href="./works/${spotlight.slug}.html"><span class="ticket__stub">now showing</span><span class="ticket__name">${esc(spotlight.title)}</span></a>`}</div>
+  <div class="works__top enter"><h2 class="label"><a href="./${g.file}">${esc(g.title)}</a></h2>${n ? '' : `<a class="ticket" href="./works/${spotlight.slug}.html"><span class="ticket__stub">now showing</span><span class="ticket__name">${esc(spotlight.title)}</span></a>`}</div>
 ${g.items.map((slug, i) => row(site.projects[slug], i, '.', site.groups.slice(0, n).reduce((t, x) => t + x.items.length, 0) + i + 1)).join('\n')}
 </section>`).join('\n')}`,
 });
@@ -146,16 +149,57 @@ page({
 </section>`,
 });
 
+// Section pages: the films themselves, or all the artwork, on one page.
+const filmBlock = slug => {
+  const p = site.projects[slug];
+  return `<article class="reel__item">
+  <div class="reel__screen">${screen(p)}${picture(p.drawings[1], '.', 'reel__drawing')}</div>
+  <div class="reel__about enter">
+    <h2><a href="./works/${p.slug}.html">${esc(p.title)}</a></h2>
+    ${p.text ? `<p>${esc(p.text)}</p>` : ''}
+    <p class="chips">${p.tags.map(t => `<span>${esc(t)}</span>`).join('')}</p>
+  </div>
+</article>`;
+};
+const artwork = g => {
+  const pieces = g.items.map(slug => site.projects[slug]);
+  return `<h2 class="label enter">Drawings</h2>
+${gallery(pieces.find(p => p.kind === 'drawings').gallery, '.')}
+<h2 class="label enter">Graphic Design</h2>
+<section class="designs enter">${pieces.filter(p => p.kind === 'art').map(p => `<a href="./works/${p.slug}.html">${picture(p.drawings[0], '.', '', site.drawings[p.drawings[0]].alt)}<span>${esc(p.title)}</span></a>`).join('')}</section>`;
+};
+const own = site.groups.filter(g => !g.file.startsWith('works/'));
+for (const g of own) {
+  page({
+    file: g.file, root: '.', title: g.title, nav: g.id, colors: g, description: `${g.title} by ${site.name}.`,
+    body: `${ticker(g.title)}
+<section class="case case--title enter"><div class="case__intro"><h1><span class="emoji" aria-hidden="true">${g.emoji}</span> ${esc(g.title)}</h1></div></section>
+${g.id === 'art' ? artwork(g) : `<section class="reel">${g.items.map(filmBlock).join('\n')}</section>`}`,
+  });
+}
+
+page({
+  file: 'contact.html', root: '.', title: 'Contact', nav: 'contact', colors: site.contact, description: `Contact ${site.name}.`,
+  body: `${ticker('Say hey!')}
+<section class="case enter">
+  <div class="case__art">${popups({ drawings: ['juice', 'wizard', 'wolf'] }, '.', 3)}</div>
+  <div class="case__intro">
+    <h1><span class="emoji" aria-hidden="true">👋</span> Say hey!</h1>
+    <p class="hello"><a href="${contact.href}">${esc(contact.text)}</a></p>
+  </div>
+</section>`,
+});
+
 items.forEach((p, i) => {
   const next = items[(i + 1) % items.length];
   const folder = `assets/${p.kind}/`;
   const files = p.pictures || [];
-  const more = p.link ? `<a class="pill" href="${esc(p.link)}">${p.kind === 'photos' ? 'See them' : 'Watch it'} on nathanmr.com</a>` : '';
+  const more = watchLink(p);
   const media = p.kind === 'art' ? '' : p.kind === 'drawings'
-    ? `<section class="gallery enter">${p.gallery.map(d => `<figure class="gallery__${d}">${picture(d, '..', '', site.drawings[d].alt)}</figure>`).join('')}</section>`
+    ? gallery(p.gallery, '..')
     : p.kind
     ? `<section class="stills enter">${files.length ? files.map(f => `<img src="../${folder}${esc(f)}" alt="" loading="lazy">`).join('') : Array(6).fill(`<div>${p.kind} go here</div>`).join('')}</section>${more && `<p class="stills__more enter">${more}</p>`}`
-    : `<section class="frame enter"${p.video ? ` data-player="${player(p.video).src}" data-title="${esc(p.title)}"` : ''}>${p.video ? playLink(p) : `<div><p>video goes here</p>${more}</div>`}</section>`;
+    : screen(p);
   page({
     file: `works/${p.slug}.html`, root: '..', title: p.title, nav: p.group, colors: p, description: `${p.title}, by ${site.name}.`,
     body: `${ticker(p.title)}
@@ -174,4 +218,4 @@ ${media}
 </section>`,
   });
 });
-console.log(`Built ${items.length + 2} pages, ${rows.length} rows`);
+console.log(`Built ${items.length + own.length + 3} pages, ${rows.length} rows`);
