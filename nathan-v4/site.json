@@ -5,7 +5,6 @@
     "Cinematographer",
     "Editor"
   ],
-  "link": "https://www.nathanmr.com/",
   "email": "",
   "colors": {
     "bg": "#FFFFFF",
@@ -175,8 +174,7 @@
         "juice",
         "wizard",
         "skeleton"
-      ],
-      "link": "https://www.nathanmr.com/narrative-musicvideo"
+      ]
     },
     "van-leeuwen-spec": {
       "slug": "van-leeuwen-spec",
@@ -195,8 +193,7 @@
         "star",
         "wizard",
         "juice"
-      ],
-      "link": "https://www.nathanmr.com/recent-work"
+      ]
     },
     "bazoingos-bazingies": {
       "slug": "bazoingos-bazingies",
@@ -216,7 +213,10 @@
         "president",
         "wolf"
       ],
-      "link": "https://www.nathanmr.com/bazoingos-bazingies"
+      "frame": {
+        "file": "bazoingo-still.webp",
+        "alt": "Frame from the film: a face in yellow swim goggles looking down into a paper bag"
+      }
     },
     "chessmate": {
       "slug": "chessmate",
@@ -235,8 +235,7 @@
         "juice",
         "skeleton",
         "star"
-      ],
-      "link": "https://www.nathanmr.com/chessmate-film"
+      ]
     },
     "luca": {
       "slug": "luca",
@@ -255,8 +254,7 @@
         "skeleton",
         "wolf",
         "president"
-      ],
-      "link": "https://www.nathanmr.com/luca-documentary"
+      ]
     },
     "start-a-wave": {
       "slug": "start-a-wave",
@@ -275,8 +273,7 @@
         "wolf",
         "wizard",
         "juice"
-      ],
-      "link": "https://www.nathanmr.com/startawave-music-video"
+      ]
     },
     "legit": {
       "slug": "legit",
@@ -295,8 +292,7 @@
         "juice",
         "star",
         "skeleton"
-      ],
-      "link": "https://www.nathanmr.com/legit-music-video"
+      ]
     },
     "photos": {
       "slug": "photos",
@@ -316,7 +312,108 @@
         "skeleton",
         "wolf"
       ],
-      "link": "https://www.nathanmr.com/photos-by-nathan-m-r"
+      "photos": [
+        {
+          "file": "valet.webp",
+          "title": "Valet (2026)",
+          "note": "35mm",
+          "alt": "A red Jaguar convertible parked under trees beside a red awning, city towers behind",
+          "size": [
+            796,
+            576
+          ]
+        },
+        {
+          "file": "east-river.webp",
+          "title": "East River (2026)",
+          "note": "35mm",
+          "alt": "People in silhouette on a riverbank at sunset, facing the Manhattan skyline",
+          "size": [
+            795,
+            568
+          ]
+        },
+        {
+          "file": "not-invited.webp",
+          "title": "Not Invited (2023)",
+          "note": "35mm",
+          "alt": "A man on a bench with his phone, looking toward a birthday picnic under a hazy sun",
+          "size": [
+            780,
+            520
+          ]
+        },
+        {
+          "file": "self-portrait.webp",
+          "title": "Self Portrait (July 7, 2023)",
+          "note": "35mm",
+          "alt": "Nathan on a brown sofa in a plaid shirt, a wall of small prints behind him",
+          "size": [
+            780,
+            517
+          ]
+        },
+        {
+          "file": "michelin-on-marcy.webp",
+          "title": "Michelin on Marcy (2023)",
+          "note": "35mm",
+          "alt": "A cyclist crossing Marcy Avenue with a tire balanced on their head",
+          "size": [
+            797,
+            572
+          ]
+        },
+        {
+          "file": "birdie-bye-bye.webp",
+          "title": "Birdie Bye Bye (2023)",
+          "note": "35mm",
+          "alt": "A solar panel on a pole against pink clouds, with one bird flying off",
+          "size": [
+            796,
+            573
+          ]
+        },
+        {
+          "file": "van-leeuwen-1.webp",
+          "title": "Van Leeuwen Still Life",
+          "note": "",
+          "alt": "A green Van Leeuwen ice cream tub and dried flowers on top of an old video player",
+          "size": [
+            736,
+            471
+          ]
+        },
+        {
+          "file": "van-leeuwen-2.webp",
+          "title": "Van Leeuwen Still Life",
+          "note": "",
+          "alt": "A red Van Leeuwen ice cream tub on a woven blanket with a skateboard behind it",
+          "size": [
+            735,
+            490
+          ]
+        },
+        {
+          "file": "fatale-1.webp",
+          "title": "BTS photos for the short *Fatale* (2020)",
+          "note": "",
+          "alt": "An actor in warm lamplight beside a dressing table mirror",
+          "size": [
+            796,
+            598
+          ]
+        },
+        {
+          "file": "fatale-2.webp",
+          "title": "BTS photos for the short *Fatale* (2020)",
+          "note": "",
+          "alt": "The same actor in profile with a cigarette, lit blue from the window",
+          "size": [
+            796,
+            596
+          ]
+        }
+      ]
     },
     "drawings": {
       "slug": "drawings",
@@ -379,11 +476,10 @@
         "star",
         "wolf",
         "president"
-      ],
-      "link": "https://www.nathanmr.com/narrative-musicvideo"
+      ]
     }
   },
-  "spotlight": "van-leeuwen-spec",
+  "spotlight": "batido-de-fresa",
   "contact": {
     "bg": "#DFFAEF",
     "fg": "#00704F",

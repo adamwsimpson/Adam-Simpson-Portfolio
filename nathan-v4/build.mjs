@@ -5,12 +5,12 @@ const here = new URL('./', import.meta.url);
 const site = JSON.parse(readFileSync(new URL('site.json', here)));
 const logo = readFileSync(new URL('assets/img/logo.svg', here), 'utf8').match(/ d="([^"]+)"/)[1];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-// Sections list projects by name, and a project can be in more than one, as on nathanmr.com.
+// Sections list projects by name, and a project can be in more than one.
 const rows = site.groups.flatMap(g => g.items).map((slug, i) => ({ slug, number: i + 1 }));
 const spotlight = site.projects[site.spotlight];
-const items = [...new Set([...rows.map(r => r.slug), site.spotlight])].map(slug => ({ ...site.projects[slug], group: site.groups.filter(g => g.items.includes(slug)).map(g => g.id).join(' ') }));
+const items = [...new Set([...rows.map(r => r.slug), ...Object.keys(site.projects)])].map(slug => ({ ...site.projects[slug], group: site.groups.filter(g => g.items.includes(slug)).map(g => g.id).join(' ') }));
 const roles = `${site.roles[0]}, ${site.roles.slice(1, -1).map(r => r.toLowerCase()).join(', ')} and ${site.roles.at(-1).toLowerCase()}`;
-const contact = site.email ? { href: `mailto:${site.email}`, text: site.email } : { href: site.link, text: new URL(site.link).host.replace('www.', '') };
+// Put the address in "email" in site.json and it appears at the bottom of every page and on Contact.
 
 const vars = c => `--bg:${c.bg};--fg:${c.fg};--light:${c.light};--pop:${c.pop}`;
 const ticker = text => `<div class="ticker" aria-hidden="true"><div class="ticker__inner"><span>${esc(text)}&nbsp;*&nbsp;</span></div></div>`;
@@ -37,7 +37,7 @@ const tilts = [-7, -3, 2, 6, 3, -3, -6, -2, 4];
 const inColor = Object.keys(site.drawings).filter(k => site.drawings[k].color);
 const film = root => items.map((p, i) => `<a class="film__cell" tabindex="-1" href="${root}/works/${p.slug}.html" style="--row-bg:${p.bg};--row-fg:${p.fg}"><span>${p.still ? `<img class="film__still" src="${root}/assets/img/${esc(p.still)}" alt="">` : `<img src="${root}/assets/img/${site.drawings[inColor[i % inColor.length]].file}" style="rotate:${tilts[i % tilts.length]}deg" alt="">`}</span></a>`).join('');
 // Every menu button opens a page of its own.
-const menu = root => [...site.groups.map(g => [`${root}/${g.file}`, g.title, g.id]), [`${root}/about.html`, 'About', 'about'], [`${root}/contact.html`, 'Contact', 'contact']];
+const menu = root => [...site.groups.map(g => [`${root}/${g.file}`, g.title, g.id, g.bg ? g : site.projects[g.items[0]]]), [`${root}/about.html`, 'About', 'about', site.about], [`${root}/contact.html`, 'Contact', 'contact', site.contact]];
 
 // "video" in site.json is the normal YouTube or Vimeo address. The player is added by site.js;
 // this link sits underneath, so the film can still be opened wherever players are blocked.
@@ -46,15 +46,15 @@ function player(url) {
   const id = youtube ? u.searchParams.get('v') || u.pathname.split('/').pop() : u.pathname.split('/').filter(Boolean)[0];
   return youtube ? { on: 'YouTube', src: `https://www.youtube-nocookie.com/embed/${id}?rel=0` } : { on: 'Vimeo', src: `https://player.vimeo.com/video/${id}?dnt=1` };
 }
-const watchLink = p => p.link ? `<a class="pill" href="${esc(p.link)}">${p.kind === 'photos' ? 'See them' : 'Watch it'} on nathanmr.com</a>` : '';
-const screen = p => `<section class="frame enter"${p.video ? ` data-player="${player(p.video).src}" data-title="${esc(p.title)}"` : ''}>${p.video ? playLink(p) : `<div><p>video goes here</p>${watchLink(p)}</div>`}</section>`;
+// A film without a video yet can show a still: "frame": {"file", "alt"}, with the file in assets/photos.
+const screen = (p, root) => `<section class="frame enter"${p.video ? ` data-player="${player(p.video).src}" data-title="${esc(p.title)}"` : ''}>${p.video ? playLink(p) : `${p.frame ? `<img src="${root}/assets/photos/${p.frame.file}" alt="${esc(p.frame.alt)}">` : ''}<p>coming soon</p>`}</section>`;
 const gallery = (names, root) => `<section class="gallery enter">${names.map(d => `<figure class="gallery__${d}">${picture(d, root, '', site.drawings[d].alt)}</figure>`).join('')}</section>`;
 const playLink = p => `<a class="play" href="${esc(p.video)}"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="37"/><path d="M32 24l26 16-26 16z"/></svg><span>Watch on ${player(p.video).on}</span></a>`;
 
-function page({ file, root, title, nav = '', colors, description, body }) {
+function page({ file, root, title, nav = '', colors, description, body, framed = false }) {
   const heading = title ? `${title} · ${site.name}` : site.name;
   const html = `<!DOCTYPE html>
-<html lang="en" class="${mood(colors.bg)}" style="${vars(colors)}">
+<html lang="en" class="${[mood(colors.bg), framed && 'framed'].filter(Boolean).join(' ')}" style="${vars(colors)}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -96,20 +96,20 @@ function page({ file, root, title, nav = '', colors, description, body }) {
   <header class="top">
     <a class="top__logo magnet" href="${root}/index.html" aria-label="${esc(site.name)}, home"><span class="magnet__in">${mark('logo')}</span></a>
     <nav class="top__nav" aria-label="Main">
-${menu(root).map(([href, text, id]) => `      <span class="magnet"><a class="pill magnet__in" href="${href}" data-nav="${id}">${esc(text)}</a></span>`).join('\n')}
+${menu(root).map(([href, text, id, look]) => `      <span class="magnet"><a class="pill magnet__in" href="${href}" data-nav="${id}" style="--row-bg:${look.bg};--row-fg:${look.fg}">${esc(text)}</a></span>`).join('\n')}
     </nav>
   </header>
 
-  <main id="page" tabindex="-1" data-nav="${nav}" data-bg="${colors.bg}" data-fg="${colors.fg}" data-light="${colors.light}" data-pop="${colors.pop}">
+  <main id="page" tabindex="-1" data-nav="${nav}" data-framed="${framed ? 'yes' : ''}" data-bg="${colors.bg}" data-fg="${colors.fg}" data-light="${colors.light}" data-pop="${colors.pop}">
 ${body}
   </main>
 
   <footer class="foot">
     ${picture("wolf", root, "foot__rider")}
     <p class="foot__lead">Say hey!</p>
-    <p class="foot__row"><a class="foot__mail" href="${contact.href}">${esc(contact.text)}</a>
-      <button class="side__copy" type="button" data-copy="${esc(site.email || site.link)}">copy<span class="side__tip" role="status"></span></button></p>
-    <ul class="foot__links">
+${site.email ? `    <p class="foot__row"><a class="foot__mail" href="mailto:${esc(site.email)}">${esc(site.email)}</a>
+      <button class="side__copy" type="button" data-copy="${esc(site.email)}">copy<span class="side__tip" role="status"></span></button></p>
+` : ''}    <ul class="foot__links">
 ${menu(root).map(([href, text]) => `      <li><a href="${href}">${esc(text)}</a></li>`).join('\n')}
     </ul>
     <p class="foot__end">© ${new Date().getFullYear()} ${esc(site.name)}</p>
@@ -138,8 +138,7 @@ ${g.items.map((slug, i) => row(site.projects[slug], i, '.', site.groups.slice(0,
 
 page({
   file: 'about.html', root: '.', title: 'About', nav: 'about', colors: site.about, description: `About ${site.name}. ${roles}.`,
-  body: `${ticker([site.name, ...site.roles].join(' * '))}
-<section class="about enter">
+  body: `<section class="about enter">
   <h1><span class="emoji" aria-hidden="true">👋</span> I’m <u>${esc(site.name)}</u>, a ${esc(roles.toLowerCase())}.</h1>
   <img src="./assets/img/${site.portrait.file}" width="${site.portrait.size[0]}" height="${site.portrait.size[1]}" alt="${esc(site.portrait.alt)}">
 </section>
@@ -153,7 +152,7 @@ page({
 const filmBlock = slug => {
   const p = site.projects[slug];
   return `<article class="reel__item">
-  <div class="reel__screen">${screen(p)}${picture(p.drawings[1], '.', 'reel__drawing')}</div>
+  <div class="reel__screen">${screen(p, '.')}${picture(p.drawings[1], '.', 'reel__drawing')}</div>
   <div class="reel__about enter">
     <h2><a href="./works/${p.slug}.html">${esc(p.title)}</a></h2>
     ${p.text ? `<p>${esc(p.text)}</p>` : ''}
@@ -172,39 +171,34 @@ const own = site.groups.filter(g => !g.file.startsWith('works/'));
 for (const g of own) {
   page({
     file: g.file, root: '.', title: g.title, nav: g.id, colors: g, description: `${g.title} by ${site.name}.`,
-    body: `${ticker(g.title)}
-<section class="case case--title enter"><div class="case__intro"><h1><span class="emoji" aria-hidden="true">${g.emoji}</span> ${esc(g.title)}</h1></div></section>
+    body: `<section class="case case--title enter"><div class="case__intro"><h1><span class="emoji" aria-hidden="true">${g.emoji}</span> ${esc(g.title)}</h1></div></section>
 ${g.id === 'art' ? artwork(g) : `<section class="reel">${g.items.map(filmBlock).join('\n')}</section>`}`,
   });
 }
 
 page({
   file: 'contact.html', root: '.', title: 'Contact', nav: 'contact', colors: site.contact, description: `Contact ${site.name}.`,
-  body: `${ticker('Say hey!')}
-<section class="case enter">
+  body: `<section class="case enter">
   <div class="case__art">${popups({ drawings: ['juice', 'wizard', 'wolf'] }, '.', 3)}</div>
   <div class="case__intro">
     <h1><span class="emoji" aria-hidden="true">👋</span> Say hey!</h1>
-    <p class="hello"><a href="${contact.href}">${esc(contact.text)}</a></p>
+    <p class="hello">${site.email ? `<a href="mailto:${esc(site.email)}">${esc(site.email)}</a>` : 'Email coming soon'}</p>
   </div>
 </section>`,
 });
 
 items.forEach((p, i) => {
   const next = items[(i + 1) % items.length];
-  const folder = `assets/${p.kind}/`;
-  const files = p.pictures || [];
-  const more = watchLink(p);
   const media = p.kind === 'art' ? '' : p.kind === 'drawings'
     ? gallery(p.gallery, '..')
-    : p.kind
-    ? `<section class="stills enter">${files.length ? files.map(f => `<img src="../${folder}${esc(f)}" alt="" loading="lazy">`).join('') : Array(6).fill(`<div>${p.kind} go here</div>`).join('')}</section>${more && `<p class="stills__more enter">${more}</p>`}`
-    : screen(p);
+    : p.kind === 'photos'
+    ? `<section class="photos enter">${p.photos.map(x => `<figure><img src="../assets/photos/${x.file}" width="${x.size[0]}" height="${x.size[1]}" alt="${esc(x.alt)}"><figcaption>${esc(x.title).replace(/\*(.+?)\*/g, '<em>$1</em>')}${x.note ? ` <span>${esc(x.note)}</span>` : ''}</figcaption></figure>`).join('')}</section>`
+    : screen(p, '..');
   page({
     file: `works/${p.slug}.html`, root: '..', title: p.title, nav: p.group, colors: p, description: `${p.title}, by ${site.name}.`,
-    body: `${ticker(p.title)}
-<section class="case ${p.kind === 'art' ? 'case--art ' : p.kind === 'drawings' ? 'case--title ' : ''}enter">
-  ${p.kind === 'drawings' ? '' : `<div class="case__art">${p.kind === 'art' ? picture(p.drawings[0], '..', 'case__piece', site.drawings[p.drawings[0]].alt) : popups(p, '..')}</div>`}
+    framed: p.kind === 'photos',
+    body: `<section class="case ${p.kind === 'art' ? 'case--art' : p.kind ? 'case--title' : 'case--film'} enter">
+  ${p.kind && p.kind !== 'art' ? '' : `<div class="case__art">${p.kind === 'art' ? picture(p.drawings[0], '..', 'case__piece', site.drawings[p.drawings[0]].alt) : popups(p, '..')}</div>`}
   <div class="case__intro">
     <h1><span class="emoji" aria-hidden="true">${p.emoji}</span> ${esc(p.title)}</h1>
     ${p.text ? `<p>${esc(p.text)}</p>` : ''}
