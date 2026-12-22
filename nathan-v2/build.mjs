@@ -17,7 +17,7 @@ const inks = [1, 2, 3].map(n => `<filter id="ink${n}" x="-5%" y="-20%" width="11
 const mood = bg => bg === '#0B0B0B' ? 'plain night' : bg === '#FFFFFF' ? 'plain' : '';
 const mark = cls => `<svg class="${cls}" viewBox="-10 -10 1235 1100" aria-hidden="true"><use href="#logo"/></svg>`;
 const popups = (p, root) => `<span class="popups" aria-hidden="true"><img class="popup popup--wizard" src="${root}/assets/img/wizard.webp" width="1020" height="675" alt="">${p.juice ? `<img class="popup popup--juice" src="${root}/assets/img/juice.webp" width="482" height="813" alt="">` : ''}</span>`;
-const row = (p, i, root) => `<a class="row" href="${root}/works/${p.slug}.html" style="--row-bg:${p.bg};--row-fg:${p.fg};--row-light:${p.light};--row-pop:${p.pop};--i:${i}">
+const row = (p, i, root) => `<a class="row" href="${root}/works/${p.slug}.html" style="--row-bg:${p.hover.bg};--row-fg:${p.hover.fg};--i:${i}">
   <span class="row__tint"></span>
   <span class="row__lead"><span class="row__num">${numbers.get(p.slug)}</span><span class="row__emoji" aria-hidden="true">${p.emoji}</span></span>
   <span class="row__title">${esc(p.title)}</span>
@@ -135,7 +135,7 @@ page({
 </section>
 <section class="skills enter">
   <h2 class="label">Things I’ve made</h2>
-  <p class="chips chips--big">${items.map(p => `<a href="./works/${p.slug}.html" style="--row-bg:${p.bg};--row-fg:${p.fg};--row-pop:${p.pop}">${esc(p.title)}</a>`).join(' ')}</p>
+  <p class="chips chips--big">${items.map(p => `<a href="./works/${p.slug}.html" style="--row-bg:${p.hover.bg};--row-fg:${p.hover.fg}">${esc(p.title)}</a>`).join(' ')}</p>
 </section>`,
 });
 
