@@ -8,4 +8,4 @@ All licensed under the SIL Open Font License 1.1 (https://openfontlicense.org).
 - Gochi Hand, Copyright (c) 2011, HT Fonts (www.htfonts.com)
 - Spline Sans Mono, Copyright 2022 The Spline Sans Mono Project Authors (https://github.com/SorkinType/SplineSansMono)
 - Noto Emoji, Copyright 2013 Google LLC. `noto-emoji-subset.woff2` holds only the emoji used on the site,
-  so a new emoji in `_data/projects.yml` shows in the visitor's own emoji style until the subset is rebuilt.
+  so a new emoji in `site.json` shows in the visitor's own emoji style until the subset is rebuilt.

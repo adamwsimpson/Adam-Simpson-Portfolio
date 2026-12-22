@@ -1,7 +1,15 @@
 ---
-layout: project
+layout: default
 title: Stock Price Analysis and Prediction
 github_url: https://github.com/will51mps0n/Stock-Prediction-Pipeline
+
+---
+
+[← Back to Home](../index.html)
+
+# Stock Price Analysis and Prediction
+[View Code on GitHub](https://github.com/will51mps0n/Stock-Prediction-Pipeline)
+
 ---
 
 ## Overview
@@ -80,3 +88,7 @@ This project presents a comprehensive approach to **Stock Price Analysis and Pre
 - ta (Technical Analysis Library)
 - scikit-learn
 - TensorFlow
+
+---
+
+[← Back to Home](../index.html)

@@ -1,9 +1,0 @@
-{%- assign p = include.p -%}
-<a class="row" href="{{ include.root }}/projects/{{ p.slug }}.html" style="--row-bg:{{ p.bg }};--row-fg:{{ p.fg }};--row-light:{{ p.light }};--row-pop:{{ p.pop }};--i:{{ include.i }}">
-  <span class="row__tint"></span>
-  <span class="row__lead"><span class="row__num">{{ include.num }}</span><span class="row__emoji" aria-hidden="true">{{ p.emoji }}</span></span>
-  <span class="row__title">{{ p.title }}</span>
-  <span class="row__tags">{% for t in p.tags %}<span>{{ t }}</span>{% endfor %}</span>
-  <svg class="row__chevron" viewBox="0 0 8 13" aria-hidden="true"><path d="M1 1l5.5 5.5L1 12"/></svg>
-  {% include popups.html p=p root=include.root %}
-</a>

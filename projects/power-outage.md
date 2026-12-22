@@ -1,9 +1,14 @@
 ---
-layout: project
+layout: default
 title: Power Outage Analysis
 github_url: https://github.com/will51mps0n/Power-Outage-Analysis
 ---
 
+[← Back to Home](../index.html)
+
+# Power Outage Analysis
+[View Code on GitHub](https://github.com/will51mps0n/Power-Outage-Analysis)
+---
 Jan 7, 2025
 
 By Adam Simpson
@@ -295,3 +300,8 @@ The final model is decent at predicting costs.
 3. The errors in price are relatively small in scale to total costs of outages, which can be in the millions.
 
 <iframe src="assets/model_performance.html" width="800" height="600" frameborder="0"></iframe>
+
+---
+
+[← Back to Home](../index.html)
+

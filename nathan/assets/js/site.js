@@ -159,10 +159,6 @@
   }
 
   function dress() {
-    $$('.prose table', page).forEach(t => {
-      const box = document.createElement('div');
-      box.className = 'table'; box.tabIndex = 0; t.replaceWith(box); box.append(t);
-    });
     $$('.pill[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === page.dataset.nav));
     setTicker();
   }
@@ -250,13 +246,13 @@
     go(location.href, { x: pointer.x, y: pointer.y, push: false, top: e.state?.y || 0 });
   });
 
-  /* ---------- copy email ---------- */
+  /* ---------- copy button ---------- */
   const copy = $('.side__copy'), tip = $('.side__tip');
   let tipTimer;
   copy.addEventListener('click', async () => {
     let ok = true;
     try { await navigator.clipboard.writeText(copy.dataset.copy); } catch (e) { ok = false; }
-    tip.textContent = ok ? 'Email copied!' : copy.dataset.copy;
+    tip.textContent = ok ? 'Copied!' : copy.dataset.copy;
     tip.classList.add('on');
     clearTimeout(tipTimer);
     tipTimer = setTimeout(() => tip.classList.remove('on'), ok ? 1400 : 5000);

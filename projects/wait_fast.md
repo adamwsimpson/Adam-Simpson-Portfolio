@@ -1,11 +1,46 @@
 ---
-layout: project
+layout: default
 title: WaitFast Application
 github_url: https://github.com/TiernanJesrani/WaitFast
-store_url: https://apps.apple.com/us/app/waitfast/id6744225739
 ---
 
-## WaitFast: Dynamically Updated Wait Time Application
+<style>
+  .slider-container {
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding: 20px 0;
+    -webkit-overflow-scrolling: touch; 
+    scrollbar-width: thin; 
+  }
+  
+  .slider-container::-webkit-scrollbar {
+    height: 8px;
+  }
+  
+  .slider-container::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+  }
+  
+  .slider {
+    display: inline-flex;
+    flex-wrap: nowrap;
+  }
+  
+  .slider img {
+    width: 300px;
+    height: 550px; 
+    object-fit: cover; 
+    margin: 0 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  }
+</style>
+
+[← Back to Home](../index.html)
+
+# WaitFast: Dynamically Updated Wait Time Application  
 *January 2025 – Present*
 
 ---
@@ -50,3 +85,8 @@ Users often struggle to decide where to eat or drink due to long wait times and 
 
 ## Access:
 - This application is currently available for free on the appstore!
+[View On App Store](https://apps.apple.com/us/app/waitfast/id6744225739)
+
+---
+
+[← Back to Home](../index.html)

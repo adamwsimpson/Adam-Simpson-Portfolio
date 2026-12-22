@@ -1,10 +1,16 @@
 ---
-layout: project
+layout: default
 title: Custom C++ Thread Library
 github_url: https://github.com/will51mps0n/Concurrency-Lib
+
 ---
 
-## C++ Thread Library: Cooperative Threads & Monitors
+[← Back to Home](../index.html)
+
+---
+
+# C++ Thread Library: Cooperative Threads & Monitors  
+[View Code on GitHub](https://github.com/will51mps0n/Networked-Fs-Cpp)
 *February 2025*
 
 ---
@@ -61,3 +67,11 @@ This project implements a custom **C++ Thread Library** that simulates cooperati
 - Low-level Systems Programming
 - `ucontext` API
 - Smart Pointers & RAII
+
+---
+
+## Access
+
+---
+
+[← Back to Home](../index.html)

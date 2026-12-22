@@ -1,13 +1,16 @@
 ---
-layout: project
+layout: default
 title: Connect Four AI
 github_url: https://github.com/will51mps0n/Connect-Four-AI
 ---
 
-## Connect Four AI: Minimax with Alpha-Beta Pruning
+[← Back to Home](../index.html)
+
+# Connect Four AI: Minimax with Alpha-Beta Pruning
+[View Code on GitHub](https://github.com/will51mps0n/Connect-Four-AI)
 
 ---
-## Overview
+# Overview
 
 This project implements an intelligent AI agent that plays **Connect Four** using the Minimax algorithm enhanced with **Alpha-Beta Pruning**. The AI evaluates the board state and makes optimal moves to maximize its chance of winning while minimizing the human player's chances.
 
@@ -39,3 +42,7 @@ The AI agent simulates future moves using a recursive minimax approach:
 - Python
 - NumPy
 - Pygame
+
+---
+
+[← Back to Home](../index.html)

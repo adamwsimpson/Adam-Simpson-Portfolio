@@ -1,7 +1,14 @@
 ---
-layout: project
+layout: default
 title: Pipeline Simulator & Assembler
 github_url: https://github.com/will51mps0n/Assembler-and-Simulator
+---
+
+[← Back to Home](../index.html)
+
+# Pipeline Simulator & Assembler  
+[View Code on GitHub](https://github.com/will51mps0n/Assembler-and-Simulator)
+
 ---
 
 ## Overview
@@ -75,3 +82,7 @@ The project is divided into two components:
 - Pipelining
 - Version Control
 - Automated Testing with Bash
+
+---
+
+[← Back to Home](../index.html)

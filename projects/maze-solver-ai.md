@@ -1,10 +1,13 @@
 ---
-layout: project
+layout: default
 title: Maze Solver AI
 github_url: https://github.com/will51mps0n/Maze-Solver-AI
 ---
 
-## Maze Solver AI: Search Algorithms for Pathfinding
+[← Back to Home](../index.html)
+
+# Maze Solver AI: Search Algorithms for Pathfinding  
+[View Code on GitHub](https://github.com/will51mps0n/Maze-Solver-AI)
 
 ---
 
@@ -49,3 +52,7 @@ The **Maze Solver AI** demonstrates how different search strategies balance effi
 - Python
 - NumPy
 - Matplotlib
+
+---
+
+[← Back to Home](../index.html)

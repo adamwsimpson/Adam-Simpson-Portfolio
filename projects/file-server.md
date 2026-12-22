@@ -1,8 +1,12 @@
 ---
-layout: project
+layout: default
 title: Multithreaded File Server
-github_url: https://github.com/will51mps0n/Networked-Fs-Cpp
 ---
+
+[← Back to Home](../index.html)
+
+# Multithreaded File Server
+[View Code on GitHub](https://github.com/will51mps0n/Networked-Fs-Cpp)
 
 ## Overview
 
@@ -40,3 +44,7 @@ Wrote 30+ edge case tests validating:
 - Directory shrinkage after deletion
 - Reuse of freed blocks
 - Proper lock acquisition and release
+
+[← Back to Home](../index.html)
+---
+

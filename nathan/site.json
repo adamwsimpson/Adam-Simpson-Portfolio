@@ -1,0 +1,44 @@
+{
+  "name": "Nathan Rosenstein",
+  "roles": ["Director", "Cinematographer", "Editor"],
+  "note": "movie magic!",
+  "link": "https://www.nathanmr.com/",
+  "email": "",
+  "colors": { "bg": "#FFFFFF", "fg": "#0B0B0B", "light": "#EDEDED", "pop": "#FFCB05" },
+  "about": { "bg": "#0B0B0B", "fg": "#FFFFFF", "light": "#333333", "pop": "#FFCB05" },
+  "groups": [
+    {
+      "title": "Recent Work",
+      "items": [
+        { "slug": "batido-de-fresa", "title": "Batido de Fresa", "emoji": "🎬🍓", "tags": ["Narrative + Music Video"], "video": "", "text": "",
+          "bg": "#FFE8EF", "fg": "#C2174B", "light": "#FFCCDB", "pop": "#FF5C8A" },
+        { "slug": "van-leeuwen-spec", "juice": true, "title": "Van Leeuwen Spec", "emoji": "🎬🍦", "tags": ["Spec"], "video": "", "text": "",
+          "bg": "#FFF8CC", "fg": "#7D5C00", "light": "#FFEE94", "pop": "#FFCB05" },
+        { "slug": "chessmate", "title": "Chessmate", "emoji": "🎥♟", "tags": ["Cinematography"], "video": "", "text": "",
+          "bg": "#DFFAEF", "fg": "#00704F", "light": "#B8F1DB", "pop": "#1FCF98" }
+      ]
+    },
+    {
+      "title": "Cinematography",
+      "items": [
+        { "slug": "bazoingos-bazingies", "juice": true, "title": "Bazoingo’s Bazingies", "emoji": "🎥✨", "tags": ["Cinematography"], "video": "", "text": "",
+          "bg": "#FFEEDD", "fg": "#AF4400", "light": "#FFD8B5", "pop": "#FF8A33" },
+        { "slug": "luca", "title": "Luca", "emoji": "🎥🎞", "tags": ["Cinematography"], "video": "", "text": "",
+          "bg": "#F3E8FF", "fg": "#7424CF", "light": "#E3CDFF", "pop": "#A866FF" },
+        { "slug": "start-a-wave", "juice": true, "title": "Start A Wave", "emoji": "🎥🌊", "tags": ["Cinematography"], "video": "", "text": "",
+          "bg": "#E4F1FF", "fg": "#0A58C2", "light": "#C9E2FF", "pop": "#3D9BFF" },
+        { "slug": "legit", "title": "Legit", "emoji": "🎥💯", "tags": ["Cinematography"], "video": "", "text": "",
+          "bg": "#EBFAD9", "fg": "#386E00", "light": "#D3F2AF", "pop": "#7CCB2F" }
+      ]
+    },
+    {
+      "title": "Stills + Art",
+      "items": [
+        { "slug": "photos", "title": "Photos", "emoji": "📷🎞", "tags": ["Photography"], "kind": "photos", "text": "",
+          "bg": "#DDF8FA", "fg": "#006A72", "light": "#B3EEF2", "pop": "#1FC4CE" },
+        { "slug": "graphic-design-art", "juice": true, "title": "Graphic Design + Art", "emoji": "🎨✏", "tags": ["Design", "Art"], "kind": "pictures", "text": "",
+          "bg": "#FFE6F8", "fg": "#AD1787", "light": "#FFC9EF", "pop": "#FF66CC" }
+      ]
+    }
+  ]
+}
