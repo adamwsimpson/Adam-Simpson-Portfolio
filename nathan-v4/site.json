@@ -41,7 +41,8 @@
             "juice",
             "wizard",
             "skeleton"
-          ]
+          ],
+          "link": "https://www.nathanmr.com/narrative-musicvideo"
         },
         {
           "slug": "van-leeuwen-spec",
@@ -60,7 +61,8 @@
             "president",
             "wolf",
             "juice"
-          ]
+          ],
+          "link": "https://www.nathanmr.com/recent-work"
         }
       ]
     },
@@ -85,14 +87,15 @@
             "star",
             "president",
             "wolf"
-          ]
+          ],
+          "link": "https://www.nathanmr.com/bazoingos-bazingies"
         },
         {
           "slug": "chessmate",
           "title": "Chessmate",
           "emoji": "🎥♟",
           "tags": [
-            "Cinematography"
+            "Film"
           ],
           "video": "",
           "text": "",
@@ -104,14 +107,15 @@
             "juice",
             "skeleton",
             "star"
-          ]
+          ],
+          "link": "https://www.nathanmr.com/chessmate-film"
         },
         {
           "slug": "luca",
           "title": "Luca",
           "emoji": "🎥🎞",
           "tags": [
-            "Cinematography"
+            "Documentary"
           ],
           "video": "",
           "text": "",
@@ -123,14 +127,15 @@
             "skeleton",
             "wolf",
             "president"
-          ]
+          ],
+          "link": "https://www.nathanmr.com/luca-documentary"
         },
         {
           "slug": "start-a-wave",
           "title": "Start A Wave",
           "emoji": "🎥🌊",
           "tags": [
-            "Cinematography"
+            "Music Video"
           ],
           "video": "",
           "text": "",
@@ -142,14 +147,15 @@
             "wolf",
             "wizard",
             "juice"
-          ]
+          ],
+          "link": "https://www.nathanmr.com/startawave-music-video"
         },
         {
           "slug": "legit",
           "title": "Legit",
           "emoji": "🎥💯",
           "tags": [
-            "Cinematography"
+            "Music Video"
           ],
           "video": "",
           "text": "",
@@ -161,7 +167,8 @@
             "juice",
             "star",
             "skeleton"
-          ]
+          ],
+          "link": "https://www.nathanmr.com/legit-music-video"
         }
       ]
     },
@@ -186,7 +193,8 @@
             "president",
             "skeleton",
             "wolf"
-          ]
+          ],
+          "link": "https://www.nathanmr.com/photos-by-nathan-m-r"
         }
       ]
     },
@@ -195,112 +203,31 @@
       "title": "Graphic Design + Art",
       "items": [
         {
-          "slug": "wizard",
-          "title": "Wizard",
-          "emoji": "🧙⚡",
+          "slug": "drawings",
+          "title": "Drawings",
+          "emoji": "🎨✏",
           "tags": [
-            "Art",
-            "Color"
+            "Art"
           ],
-          "kind": "art",
+          "kind": "drawings",
           "drawings": [
-            "wizard"
-          ],
-          "text": "",
-          "bg": "#E9EAFF",
-          "fg": "#3B3AD6",
-          "light": "#D0D2FF",
-          "pop": "#6A68FF"
-        },
-        {
-          "slug": "biker-wolf",
-          "title": "Biker Wolf",
-          "emoji": "🐺🔥",
-          "tags": [
-            "Art",
-            "Color"
-          ],
-          "kind": "art",
-          "drawings": [
+            "skeleton",
+            "wizard",
             "wolf"
           ],
           "text": "",
-          "bg": "#FFF1D9",
-          "fg": "#8A5200",
-          "light": "#FFDFAD",
-          "pop": "#FFB03B"
-        },
-        {
-          "slug": "skeleton-violinist",
-          "title": "Skeleton Violinist",
-          "emoji": "💀🎻",
-          "tags": [
-            "Art",
-            "Color"
-          ],
-          "kind": "art",
-          "drawings": [
+          "gallery": [
+            "juice",
+            "wizard",
+            "star",
+            "wolf",
+            "president",
             "skeleton"
           ],
-          "text": "",
-          "bg": "#FFE9E3",
-          "fg": "#BF2B0F",
-          "light": "#FFCFC2",
-          "pop": "#FF6240"
-        },
-        {
-          "slug": "ecto-cooler",
-          "title": "Ecto Cooler",
-          "emoji": "🧃👻",
-          "tags": [
-            "Art",
-            "Color"
-          ],
-          "kind": "art",
-          "drawings": [
-            "juice"
-          ],
-          "text": "",
-          "bg": "#F8F9CF",
-          "fg": "#5F6000",
-          "light": "#EDEF9A",
-          "pop": "#D9DC1F"
-        },
-        {
-          "slug": "president-booger-puss",
-          "title": "President Booger-Puss",
-          "emoji": "🎩👃",
-          "tags": [
-            "Art",
-            "Ink"
-          ],
-          "kind": "art",
-          "drawings": [
-            "president"
-          ],
-          "text": "",
           "bg": "#FFE6F8",
           "fg": "#AD1787",
           "light": "#FFC9EF",
           "pop": "#FF66CC"
-        },
-        {
-          "slug": "star-tongue",
-          "title": "Star Tongue",
-          "emoji": "⭐👅",
-          "tags": [
-            "Art",
-            "Ink"
-          ],
-          "kind": "art",
-          "drawings": [
-            "star"
-          ],
-          "text": "",
-          "bg": "#E0F5FF",
-          "fg": "#00619A",
-          "light": "#BDE8FF",
-          "pop": "#1FB2FF"
         },
         {
           "slug": "nr-logo",
@@ -393,5 +320,13 @@
       "color": false,
       "alt": "Hand-drawn 3D letters N and R standing on a round base"
     }
+  },
+  "portrait": {
+    "file": "nathan.webp",
+    "size": [
+      1100,
+      1294
+    ],
+    "alt": "Nathan smiling in glasses and a dark T-shirt on an orange paper background, with a torn yellow label hand-lettered NATHAN"
   }
 }

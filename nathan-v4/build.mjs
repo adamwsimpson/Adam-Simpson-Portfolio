@@ -127,7 +127,7 @@ page({
   body: `${ticker([site.name, ...site.roles].join(' * '))}
 <section class="about enter">
   <h1><span class="emoji" aria-hidden="true">👋</span> I’m <u>${esc(site.name)}</u>, a ${esc(roles.toLowerCase())}.</h1>
-  ${picture("wizard", ".", "about__art", site.drawings.wizard.alt)}
+  <img src="./assets/img/${site.portrait.file}" width="${site.portrait.size[0]}" height="${site.portrait.size[1]}" alt="${esc(site.portrait.alt)}">
 </section>
 <section class="skills enter">
   <h2 class="label">Things I’ve made</h2>
@@ -139,14 +139,17 @@ items.forEach((p, i) => {
   const next = items[(i + 1) % items.length];
   const folder = `assets/${p.kind}/`;
   const files = p.pictures || [];
-  const media = p.kind === 'art' ? '' : p.kind
-    ? `<section class="stills enter">${files.length ? files.map(f => `<img src="../${folder}${esc(f)}" alt="" loading="lazy">`).join('') : Array(6).fill(`<div>${p.kind} go here</div>`).join('')}</section>`
-    : `<section class="frame enter">${p.video ? `<iframe src="${esc(p.video)}" title="${esc(p.title)}" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>` : '<p>video goes here</p>'}</section>`;
+  const more = p.link ? `<a class="pill" href="${esc(p.link)}">${p.kind === 'photos' ? 'See them' : 'Watch it'} on nathanmr.com</a>` : '';
+  const media = p.kind === 'art' ? '' : p.kind === 'drawings'
+    ? `<section class="gallery enter">${p.gallery.map(d => `<figure class="gallery__${d}">${picture(d, '..', '', site.drawings[d].alt)}</figure>`).join('')}</section>`
+    : p.kind
+    ? `<section class="stills enter">${files.length ? files.map(f => `<img src="../${folder}${esc(f)}" alt="" loading="lazy">`).join('') : Array(6).fill(`<div>${p.kind} go here</div>`).join('')}</section>${more && `<p class="stills__more enter">${more}</p>`}`
+    : `<section class="frame enter">${p.video ? `<iframe src="${esc(p.video)}" title="${esc(p.title)}" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>` : `<div><p>video goes here</p>${more}</div>`}</section>`;
   page({
     file: `works/${p.slug}.html`, root: '..', title: p.title, nav: p.group, colors: p, description: `${p.title}, by ${site.name}.`,
     body: `${ticker(p.title)}
-<section class="case ${p.kind === 'art' ? 'case--art ' : ''}enter">
-  <div class="case__art">${p.kind === 'art' ? picture(p.drawings[0], '..', 'case__piece', site.drawings[p.drawings[0]].alt) : popups(p, '..')}</div>
+<section class="case ${p.kind === 'art' ? 'case--art ' : p.kind === 'drawings' ? 'case--title ' : ''}enter">
+  ${p.kind === 'drawings' ? '' : `<div class="case__art">${p.kind === 'art' ? picture(p.drawings[0], '..', 'case__piece', site.drawings[p.drawings[0]].alt) : popups(p, '..')}</div>`}
   <div class="case__intro">
     <h1><span class="emoji" aria-hidden="true">${p.emoji}</span> ${esc(p.title)}</h1>
     ${p.text ? `<p>${esc(p.text)}</p>` : ''}
