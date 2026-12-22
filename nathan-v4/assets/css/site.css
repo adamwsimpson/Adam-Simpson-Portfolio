@@ -141,9 +141,13 @@ main { flex: 1; }
 .case__links { display: flex; flex-wrap: wrap; gap: 8px 26px; font: 21px/1.4 Belleza, serif; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chips > * { padding: 4px 13px; font-size: 15px; }
-.frame { margin: clamp(40px, 6vw, 84px) 0; aspect-ratio: 16 / 9; border: 1px solid var(--fg); border-radius: 8px; overflow: hidden; display: grid; place-items: center; background: var(--light); }
+.frame { position: relative; margin: clamp(40px, 6vw, 84px) 0; aspect-ratio: 16 / 9; border: 1px solid var(--fg); border-radius: 8px; overflow: hidden; display: grid; place-items: center; background: var(--light); }
 .frame div { display: grid; justify-items: center; gap: 22px; }
-.frame iframe { width: 100%; height: 100%; border: 0; }
+.frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.play { display: grid; justify-items: center; gap: 14px; font: 24px/1.2 Belleza, serif; text-decoration: none; }
+.play svg { width: clamp(84px, 9vw, 132px); fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; transition: scale .3s var(--spring), rotate .3s var(--spring); }
+.play path { fill: currentColor; }
+.play:hover svg { scale: 1.14; rotate: -6deg; }
 .frame p { font: clamp(26px, 3.4vw, 46px)/1.1 "Gochi Hand", cursive; rotate: -4deg; }
 .stills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: clamp(40px, 6vw, 84px) 0; }
 .stills img, .stills div { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--fg); border-radius: 8px; background: var(--light); }

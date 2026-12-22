@@ -5,9 +5,11 @@ const here = new URL('./', import.meta.url);
 const site = JSON.parse(readFileSync(new URL('site.json', here)));
 const logo = readFileSync(new URL('assets/img/logo.svg', here), 'utf8').match(/ d="([^"]+)"/)[1];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const items = site.groups.flatMap(g => g.items.map(p => ({ ...p, group: g.id })));
+// Sections list projects by name, and a project can be in more than one, as on nathanmr.com.
+const rows = site.groups.flatMap(g => g.items).map((slug, i) => ({ slug, number: i + 1 }));
+const spotlight = site.projects[site.spotlight];
+const items = [...new Set([...rows.map(r => r.slug), site.spotlight])].map(slug => ({ ...site.projects[slug], group: site.groups.filter(g => g.items.includes(slug)).map(g => g.id).join(' ') }));
 const sections = site.groups.map(g => ({ id: g.id, title: g.title }));
-const numbers = new Map(items.map((p, i) => [p.slug, i + 1]));
 const roles = `${site.roles[0]}, ${site.roles.slice(1, -1).map(r => r.toLowerCase()).join(', ')} and ${site.roles.at(-1).toLowerCase()}`;
 const contact = site.email ? { href: `mailto:${site.email}`, text: site.email } : { href: site.link, text: new URL(site.link).host.replace('www.', '') };
 
@@ -18,16 +20,16 @@ const torn = '<filter id="torn" x="-5%" y="-20%" width="110%" height="140%"><feT
 const mood = bg => ({ '#0B0B0B': 'night', '#FFFFFF': 'day' })[bg] || '';
 const mark = cls => `<svg class="${cls}" viewBox="-10 -10 1235 1100" aria-hidden="true"><use href="#logo"/></svg>`;
 // Drawings that pop up. Films get three, scattered at different heights; an artwork gets itself.
-const spots = new Map(items.filter(p => p.drawings.length > 1).map((p, i) => [p.slug, `trio-${i % 4 + 1}`]).concat(items.filter(p => p.drawings.length === 1).map((p, i) => [p.slug, `solo-${i % 4 + 1}`])));
+// The arrangement goes by row, so a project listed twice looks different the second time.
 const picture = (name, root, cls, alt = '') => { const d = site.drawings[name]; return `<img class="${cls}" src="${root}/assets/img/${d.file}" width="${d.size[0]}" height="${d.size[1]}" style="--w:${d.width}px" alt="${esc(alt)}">`; };
-const popups = (p, root) => `<span class="popups popups--${spots.get(p.slug)}" aria-hidden="true">${p.drawings.map((d, i) => picture(d, root, `popup popup--${p.drawings.length > 1 ? 'lcr'[i] : 'c'}`)).join('')}</span>`;
-const row = (p, i, root) => `<a class="row" href="${root}/works/${p.slug}.html" style="--row-bg:${p.bg};--row-fg:${p.fg};--i:${i}">
+const popups = (p, root, n = 1) => `<span class="popups popups--${p.drawings.length > 1 ? 'trio' : 'solo'}-${(n - 1) % 4 + 1}" aria-hidden="true">${p.drawings.map((d, i) => picture(d, root, `popup popup--${p.drawings.length > 1 ? 'lcr'[i] : 'c'}`)).join('')}</span>`;
+const row = (p, i, root, n = rows.find(r => r.slug === p.slug)?.number ?? 1) => `<a class="row" href="${root}/works/${p.slug}.html" style="--row-bg:${p.bg};--row-fg:${p.fg};--i:${i}">
   <span class="row__tint"></span>
-  <span class="row__lead"><span class="row__num">${numbers.get(p.slug)}</span><span class="row__emoji" aria-hidden="true">${p.emoji}</span></span>
+  <span class="row__lead"><span class="row__num">${n}</span><span class="row__emoji" aria-hidden="true">${p.emoji}</span></span>
   <span class="row__title">${esc(p.title)}</span>
   <span class="row__tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join('')}</span>
   <svg class="row__chevron" viewBox="0 0 8 13" aria-hidden="true"><path d="M1 1l5.5 5.5L1 12"/></svg>
-  ${popups(p, root)}
+  ${popups(p, root, n)}
 </a>`;
 
 // The film strip: one frame per project, color drawings only, tilted a little more each time so it reads as animation.
@@ -36,6 +38,15 @@ const tilts = [-7, -3, 2, 6, 3, -3, -6, -2, 4];
 const inColor = Object.keys(site.drawings).filter(k => site.drawings[k].color);
 const film = root => items.map((p, i) => `<a class="film__cell" tabindex="-1" href="${root}/works/${p.slug}.html" style="--row-bg:${p.bg};--row-fg:${p.fg}"><span>${p.still ? `<img class="film__still" src="${root}/assets/img/${esc(p.still)}" alt="">` : `<img src="${root}/assets/img/${site.drawings[inColor[i % inColor.length]].file}" style="rotate:${tilts[i % tilts.length]}deg" alt="">`}</span></a>`).join('');
 const menu = root => [...sections.map(s => [`${root}/index.html#${s.id}`, s.title, s.id]), [`${root}/about.html`, 'About', 'about'], ['#contact', 'Contact', 'contact']];
+
+// "video" in site.json is the normal YouTube or Vimeo address. The player is added by site.js;
+// this link sits underneath, so the film can still be opened wherever players are blocked.
+function player(url) {
+  const u = new URL(url), youtube = /youtu/.test(u.host);
+  const id = youtube ? u.searchParams.get('v') || u.pathname.split('/').pop() : u.pathname.split('/').filter(Boolean)[0];
+  return youtube ? { on: 'YouTube', src: `https://www.youtube-nocookie.com/embed/${id}?rel=0` } : { on: 'Vimeo', src: `https://player.vimeo.com/video/${id}?dnt=1` };
+}
+const playLink = p => `<a class="play" href="${esc(p.video)}"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="37"/><path d="M32 24l26 16-26 16z"/></svg><span>Watch on ${player(p.video).on}</span></a>`;
 
 function page({ file, root, title, nav = '', colors, description, body }) {
   const heading = title ? `${title} · ${site.name}` : site.name;
@@ -117,8 +128,8 @@ page({
   body: `${ticker([site.name, ...site.roles].join(' * '))}
 <h1 class="sr">${esc(site.name)}: ${esc(roles.toLowerCase())}</h1>
 ${site.groups.map((g, n) => `<section class="works" id="${g.id}">
-  <div class="works__top enter"><h2 class="label">${esc(g.title)}</h2>${n ? '' : `<a class="ticket" href="./works/${items[0].slug}.html"><span class="ticket__stub">now showing</span><span class="ticket__name">${esc(items[0].title)}</span></a>`}</div>
-${g.items.map((p, i) => row(p, i, '.')).join('\n')}
+  <div class="works__top enter"><h2 class="label">${esc(g.title)}</h2>${n ? '' : `<a class="ticket" href="./works/${spotlight.slug}.html"><span class="ticket__stub">now showing</span><span class="ticket__name">${esc(spotlight.title)}</span></a>`}</div>
+${g.items.map((slug, i) => row(site.projects[slug], i, '.', site.groups.slice(0, n).reduce((t, x) => t + x.items.length, 0) + i + 1)).join('\n')}
 </section>`).join('\n')}`,
 });
 
@@ -144,7 +155,7 @@ items.forEach((p, i) => {
     ? `<section class="gallery enter">${p.gallery.map(d => `<figure class="gallery__${d}">${picture(d, '..', '', site.drawings[d].alt)}</figure>`).join('')}</section>`
     : p.kind
     ? `<section class="stills enter">${files.length ? files.map(f => `<img src="../${folder}${esc(f)}" alt="" loading="lazy">`).join('') : Array(6).fill(`<div>${p.kind} go here</div>`).join('')}</section>${more && `<p class="stills__more enter">${more}</p>`}`
-    : `<section class="frame enter">${p.video ? `<iframe src="${esc(p.video)}" title="${esc(p.title)}" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>` : `<div><p>video goes here</p>${more}</div>`}</section>`;
+    : `<section class="frame enter"${p.video ? ` data-player="${player(p.video).src}" data-title="${esc(p.title)}"` : ''}>${p.video ? playLink(p) : `<div><p>video goes here</p>${more}</div>`}</section>`;
   page({
     file: `works/${p.slug}.html`, root: '..', title: p.title, nav: p.group, colors: p, description: `${p.title}, by ${site.name}.`,
     body: `${ticker(p.title)}
@@ -163,4 +174,4 @@ ${media}
 </section>`,
   });
 });
-console.log(`Built ${items.length + 2} pages`);
+console.log(`Built ${items.length + 2} pages, ${rows.length} rows`);

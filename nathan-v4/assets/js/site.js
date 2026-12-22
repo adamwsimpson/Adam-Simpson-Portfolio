@@ -171,7 +171,22 @@
     return cache.get(url);
   }
 
+  /* ---------- films: put the real player over the link; if it is blocked here, the link stays ---------- */
+  function addPlayers() {
+    $$('.frame[data-player]', page).forEach(box => {
+      const film = document.createElement('iframe');
+      Object.assign(film, { title: box.dataset.title, loading: 'lazy', allowFullscreen: true, referrerPolicy: 'strict-origin-when-cross-origin' });
+      film.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+      film.src = box.dataset.player;
+      box.append(film);
+    });
+  }
+  document.addEventListener('securitypolicyviolation', e => {
+    if (/^(frame|child|default)-src/.test(e.effectiveDirective)) $$('.frame[data-player] iframe').forEach(f => f.remove());
+  });
+
   function dress() {
+    addPlayers();
     light(page.dataset.nav);
     watchSections();
     setTicker();
@@ -190,7 +205,7 @@
   // Menu links point at the sections of the home page.
   const spotFor = hash => { const el = document.getElementById(hash.slice(1)); return el ? clamp(el.getBoundingClientRect().top + scrollY - 28, 0, depth()) : 0; };
   const glideTo = to => { if (calm.matches) scrollTo(0, to); else Object.assign(scroll, { on: true, y: scrollY, to }); };
-  const light = id => $$('.pill[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === id));
+  const light = ids => $$('.pill[data-nav]').forEach(a => a.classList.toggle('on', ids.split(' ').includes(a.dataset.nav)));
   // On the home page, the menu lights up the section you are looking at.
   let spy;
   function watchSections() {
