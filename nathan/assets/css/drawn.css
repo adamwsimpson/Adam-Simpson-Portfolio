@@ -1,0 +1,32 @@
+/* The hand-drawn side: puffy headline and brush-lettered page headers.
+   Everything you click (menu, buttons, project rows, tags) stays clean and comes from site.css. */
+@font-face { font-family: "Bagel Fat One"; src: url(../fonts/bagel-fat-one.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Caveat Brush"; src: url(../fonts/caveat-brush.woff2) format("woff2"); font-display: swap; }
+
+:root { --ink: var(--fg); --face: #fff; --side3d: var(--ink); }
+:root.night { --ink: #0b0b0b; --side3d: var(--pop); }
+
+/* ---------- puffy letters, built like the NR logo ---------- */
+.ticker { margin-top: clamp(44px, 6.6vw, 96px); margin-bottom: clamp(30px, 4.6vw, 70px); }
+.ticker__inner { padding-left: 14px; }
+.ticker span {
+  font: clamp(84px, 13vw, 200px)/1.22 "Bagel Fat One", "Arial Rounded MT Bold", sans-serif; text-transform: none; letter-spacing: .015em; padding: 0 0 16px;
+  color: var(--face); -webkit-text-stroke: clamp(6px, .75vw, 11px) var(--ink); paint-order: stroke fill;
+  text-shadow: -2px 1px 0 var(--side3d), -4px 2px 0 var(--side3d), -6px 3px 0 var(--side3d), -8px 4px 0 var(--side3d), -10px 5px 0 var(--side3d), -12px 7px 0 var(--side3d);
+}
+
+/* ---------- brush-lettered headers ---------- */
+.case h1, .about h1, .frame p, .stills div { font-family: "Caveat Brush", cursive; }
+.case h1 { font-size: clamp(42px, 5vw, 72px); }
+.about h1 { font-size: clamp(37px, 4.8vw, 70px); line-height: 1.05; }
+.stills div { font-size: 28px; }
+
+.logo { stroke-width: 20; }
+.intro-screen__logo { stroke-width: 6; }
+
+@keyframes jig { 0%, 100% { rotate: 0deg; } 33% { rotate: 1.6deg; } 66% { rotate: -1.4deg; } }
+.about img { animation: jig .72s steps(1) infinite; }
+
+@media (max-width: 767px) {
+  .ticker span { text-shadow: -2px 1px 0 var(--side3d), -4px 2px 0 var(--side3d), -6px 3px 0 var(--side3d); }
+}
