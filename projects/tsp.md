@@ -1,14 +1,10 @@
 ---
-layout: default
+layout: project
 title: Traveling Salesman Solver
 github_url: https://github.com/will51mps0n/tsp
-
 ---
 
-[← Back to Home](../index.html)
-
-# Traveling Salesman Solver: MST, FASTTSP, and OPTTSP Algorithms  
-[View Code on GitHub](https://github.com/will51mps0n/tsp)
+## Traveling Salesman Solver: MST, FASTTSP, and OPTTSP Algorithms
 
 
 ---
@@ -60,7 +56,3 @@ The project is focused on both performance and accuracy, emphasizing efficient g
 - Command-line Interface
 - Dynamic Memory Management
 - Automated testing with Bash scripting
-
----
-
-[← Back to Home](../index.html)

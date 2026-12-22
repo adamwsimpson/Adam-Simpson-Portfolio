@@ -1,0 +1,12 @@
+{%- comment -%} Three popups for include.p: a picture if the file exists, otherwise a plain shape. {%- endcomment -%}
+<span class="popups popups--{{ include.p.layout }}" aria-hidden="true">
+  {%- for i in (1..3) -%}
+  {%- capture file -%}/assets/popups/{{ include.p.slug }}-{{ i }}.png{%- endcapture -%}
+  {%- assign found = site.static_files | where: "path", file | first -%}
+  {%- if found -%}
+  <img class="popup popup--{{ i }}" src="{{ include.root }}{{ file }}" alt="">
+  {%- else -%}
+  <span class="popup popup--{{ i }} popup--blank"></span>
+  {%- endif -%}
+  {%- endfor -%}
+</span>

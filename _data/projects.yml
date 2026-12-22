@@ -1,0 +1,181 @@
+# Every project on the site, in the order it appears on the home page.
+#
+#   slug     file name in projects/ (mem -> projects/mem.md)
+#   emoji    swaps in for the number when a row is hovered
+#   tags     the two pills on the right of the row
+#   bg       color the row lights up in, and the project page background
+#   fg       text and line color on the project page
+#   light    slightly stronger tint (active pills, table headers)
+#   pop      the bright color (cursor, popups)
+#   layout   where the three popups land, 1 to 5
+#
+# Popup pictures: put up to three files in assets/popups named
+# <slug>-1.png (left), <slug>-2.png (middle, largest) and <slug>-3.png (right).
+# Until a file exists, a plain colored shape stands in for it.
+
+- group: Systems & Infrastructure
+  items:
+    - slug: file-server
+      title: Multithreaded File Server
+      emoji: "🗄📁"
+      tags: [C++, Networking]
+      summary: Designed and implemented a networked file server supporting concurrent client requests and hierarchical path traversal. The server communicates over TCP sockets and ensures crash consistency and correctness through atomic disk writes and thread-safe I/O using RAII and Boost locks.
+      skills: [Multithreading, RAII, Boost Locks, Socket Programming, File Systems]
+      bg: "#E4F1FF"
+      fg: "#0A58C2"
+      light: "#C9E2FF"
+      pop: "#3D9BFF"
+      layout: 1
+
+    - slug: mem
+      title: Virtual Memory Pager
+      emoji: "🧠💾"
+      tags: [C++, Operating Systems]
+      summary: Built a virtual memory subsystem that handles page faults, copy-on-write behavior, and page eviction using the clock algorithm. The pager simulates real-world memory management logic, including read/write protections and shared memory scenarios across processes.
+      skills: [Virtual Memory, Page Tables, MMU Simulation, Copy-on-Write, Clock Algorithm]
+      bg: "#F3E8FF"
+      fg: "#7424CF"
+      light: "#E3CDFF"
+      pop: "#A866FF"
+      layout: 2
+
+    - slug: thread2
+      title: Custom Thread Library
+      emoji: "🧵🪡"
+      tags: [C++, Concurrency]
+      summary: Developed a cooperative user-level threading library using ucontext.h, supporting thread scheduling, context switching, and synchronization primitives like mutexes and condition variables.
+      skills: [Thread Scheduling, ucontext, Mutexes, Condition Variables]
+      bg: "#FFE8EF"
+      fg: "#C2174B"
+      light: "#FFCCDB"
+      pop: "#FF5C8A"
+      layout: 3
+
+    - slug: assembler
+      title: LC-2K Assembler & Pipeline Simulator
+      emoji: "🔧⚙"
+      tags: [C, Assembly]
+      summary: Wrote a full assembler and 5-stage pipelined simulator for the LC-2K instruction set, with support for label resolution, instruction decoding, and pipeline hazard mitigation.
+      skills: [Systems Programming, Assembly, Pipeline Simulation]
+      bg: "#FFEEDD"
+      fg: "#AF4400"
+      light: "#FFD8B5"
+      pop: "#FF8A33"
+      layout: 4
+
+    - slug: cache
+      title: LC-2K Cache Simulator
+      emoji: "🐿🌰"
+      tags: [C, Memory]
+      summary: Simulated a parameterized LRU cache system with support for configurable block and set sizes. Logged memory operations to validate eviction policy and cache performance under various workloads.
+      skills: [Memory Management, Cache Simulation, LRU Policy]
+      bg: "#DFFAEF"
+      fg: "#00704F"
+      light: "#B8F1DB"
+      pop: "#1FCF98"
+      layout: 5
+
+    - slug: tsp
+      title: Traveling Salesman Solver
+      emoji: "🧳📍"
+      tags: [C++, Algorithms]
+      summary: Implemented a TSP solver combining minimum spanning tree heuristics, nearest insertion, and optimized branch & bound search to compute near-optimal tour paths.
+      skills: [Algorithm Design, MST, Heuristics, Bash Scripting]
+      bg: "#FFF8CC"
+      fg: "#7D5C00"
+      light: "#FFEE94"
+      pop: "#FFCB05"
+      layout: 1
+
+- group: Data Science, AI & Machine Learning
+  items:
+    - slug: power-outage
+      title: Power Outage Analysis
+      emoji: "⚡🔌"
+      tags: [Python, Regression]
+      summary: Built a regression pipeline to estimate the financial cost of power outages using Random Forests. Focused on extensive feature engineering and hyperparameter optimization on real utility data.
+      skills: [Scikit-learn, Pandas, Data Cleaning, Feature Engineering, Regression, Hyperparameter Tuning]
+      bg: "#FFE9E3"
+      fg: "#BF2B0F"
+      light: "#FFCFC2"
+      pop: "#FF6240"
+      layout: 2
+
+    - slug: stock
+      title: Stock Prediction Pipeline
+      emoji: "📈🔮"
+      tags: [Python, Forecasting]
+      summary: Developed an end-to-end forecasting system for stock prices, integrating live data scraping, technical indicators, and models like LSTM and Random Forests to predict future price movements.
+      skills: [Time Series Forecasting, API Integration, Linear Regression, Random Forest, LSTM]
+      bg: "#EBFAD9"
+      fg: "#386E00"
+      light: "#D3F2AF"
+      pop: "#7CCB2F"
+      layout: 3
+
+    - slug: alz
+      title: AlphaZero Othello
+      emoji: "🤖🌳"
+      tags: [Python, Reinforcement Learning]
+      summary: Trained an AlphaZero-inspired agent using Monte Carlo Tree Search and a deep neural network for board evaluation and policy guidance. Self-play loop built for continuous model improvement.
+      skills: [PyTorch, Reinforcement Learning, MCTS, Neural Networks]
+      bg: "#DDF8FA"
+      fg: "#006A72"
+      light: "#B3EEF2"
+      pop: "#1FC4CE"
+      layout: 4
+
+    - slug: img
+      title: CIFAR-10 Classifier
+      emoji: "🐸✈"
+      tags: [Python, Computer Vision]
+      summary: Built image classification models on CIFAR-10 using CNNs and fully connected networks. Ran grid search over architectures and training hyperparameters to compare accuracy and convergence.
+      skills: [PyTorch, CNNs, Hyperparameter Tuning]
+      bg: "#FFE6F8"
+      fg: "#AD1787"
+      light: "#FFC9EF"
+      pop: "#FF66CC"
+      layout: 5
+
+    - slug: connect_four
+      title: Connect Four AI
+      emoji: "🎮🏆"
+      tags: [Python, Game Theory]
+      summary: Engineered a perfect-play Connect Four AI using the Minimax algorithm with alpha-beta pruning and a hand-crafted evaluation function. Includes an interactive UI with Pygame.
+      skills: [AI Search Algorithms, Game Theory, Pygame]
+      bg: "#E9EAFF"
+      fg: "#3B3AD6"
+      light: "#D0D2FF"
+      pop: "#6A68FF"
+      layout: 1
+
+- group: Mobile & Full-Stack Development
+  items:
+    - slug: wait_fast
+      title: WaitFast
+      emoji: "⏳🍔"
+      tags: [Swift, Full-Stack]
+      summary: Built an iOS mobile app that crowdsources and displays real-time wait times at local venues. Backend includes a live Flask API, PostgreSQL database, and AWS-hosted infrastructure.
+      skills: [iOS UI/UX, Flask, AWS, PostgreSQL, Google & Apple APIs, Version Control]
+      bg: "#E0F5FF"
+      fg: "#00619A"
+      light: "#BDE8FF"
+      pop: "#1FB2FF"
+      layout: 2
+
+# Has a page but was never linked from the home page, so it stays unlisted.
+# Remove "hidden: true" to show it.
+- group: More
+  hidden: true
+  items:
+    - slug: maze-solver-ai
+      title: Maze Solver AI
+      emoji: "🐭🧀"
+      tags: [Python, Search]
+      summary: An intelligent agent that efficiently navigates grid-based mazes using classic search algorithms, including BFS, DFS, Uniform Cost Search, and A* with Euclidean heuristics.
+      skills: [Search Algorithms, NumPy, Matplotlib]
+      bg: "#FFF1D9"
+      fg: "#8A5200"
+      light: "#FFDFAD"
+      pop: "#FFB03B"
+      layout: 3

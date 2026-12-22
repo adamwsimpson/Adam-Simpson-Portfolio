@@ -1,14 +1,7 @@
 ---
-layout: default
+layout: project
 title: Cache Simulator
 github_url: https://github.com/will51mps0n/Cache-Simulator
----
-
-[← Back to Home](../index.html)
-
-# Cache Simulator  
-[View Code on GitHub](https://github.com/will51mps0n/Cache-Simulator)
-
 ---
 
 ## Overview
@@ -96,7 +89,3 @@ Implements the LRU strategy:
 - C
 - Bit Manipulation
 - Cache and Memory Management
-
----
-
-[← Back to Home](../index.html)

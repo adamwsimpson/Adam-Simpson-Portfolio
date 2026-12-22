@@ -1,15 +1,7 @@
 ---
-layout: default
+layout: project
 title: AlphaZero-Based Othello AI
 github_url: https://github.com/will51mps0n/Othello-AG0
-
----
-
-[← Back to Home](../index.html)
-
-# AlphaZero-Based Othello AI  
-[View Code on GitHub](https://github.com/will51mps0n/Othello-AG0)
-
 ---
 
 ## Overview
@@ -71,7 +63,3 @@ Key highlights of the implementation include:
 - pytorch
 - CNNs
 - Deep Reinforcement Learning
-
----
-
-[← Back to Home](../index.html)

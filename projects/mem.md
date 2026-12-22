@@ -1,9 +1,7 @@
 ---
-layout: default
+layout: project
 title: Memory Manager and Pager
 ---
-
-[← Back to Home](../index.html)
 
 ## Memory Manager: Virtual Memory Pager
 
@@ -54,10 +52,3 @@ Wrote 25+ custom test cases that validated:
 - Concurrent faults and zero-page reuse
 - File mapping corner cases
 - Page replacement under memory pressure
-
----
-
-
-<p align="center">
-  <a href="mailto:adwisi@umich.edu" style="font-size: 20px;">Request Access to Code</a>
-</p>

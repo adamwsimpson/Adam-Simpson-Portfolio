@@ -1,0 +1,15 @@
+---
+layout: default
+title: Works
+nav: works
+---
+{% include ticker.html text="Adam Simpson * Systems * Software * Machine Learning" %}
+<h1 class="sr">Adam Simpson, software engineer: selected projects</h1>
+{% assign n = 0 %}
+{% for g in site.data.projects %}{% unless g.hidden %}
+<section class="works">
+  <h2 class="label enter">{{ g.group }}</h2>
+  {% for p in g.items %}{% assign n = n | plus: 1 %}{% include row.html p=p root="." i=forloop.index0 num=n %}
+  {% endfor %}
+</section>
+{% endunless %}{% endfor %}

@@ -1,13 +1,10 @@
 ---
-layout: default
+layout: project
 title: CIFAR-10 Image Classification
 github_url: https://github.com/will51mps0n/Image-CNN
 ---
 
-[← Back to Home](../index.html)
-
-# CIFAR-10 Image Classification: Fully-Connected and Convolutional Neural Networks  
-[View Code on GitHub](https://github.com/will51mps0n/Image-CNN)
+## CIFAR-10 Image Classification: Fully-Connected and Convolutional Neural Networks
 
 ---
 
@@ -55,7 +52,3 @@ Key components include:
 - PyTorch
 - Matplotlib
 - Grid Search & Hyperparameter Optimization
-
----
-
-[← Back to Home](../index.html)
