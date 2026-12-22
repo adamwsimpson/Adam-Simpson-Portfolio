@@ -1,0 +1,397 @@
+{
+  "name": "Nathan Rosenstein",
+  "roles": [
+    "Director",
+    "Cinematographer",
+    "Editor"
+  ],
+  "link": "https://www.nathanmr.com/",
+  "email": "",
+  "colors": {
+    "bg": "#FFFFFF",
+    "fg": "#0B0B0B",
+    "light": "#EDEDED",
+    "pop": "#F2B51D"
+  },
+  "about": {
+    "bg": "#0B0B0B",
+    "fg": "#FFFFFF",
+    "light": "#333333",
+    "pop": "#F2B51D"
+  },
+  "groups": [
+    {
+      "id": "narrative",
+      "title": "Narrative + Music Video",
+      "items": [
+        {
+          "slug": "batido-de-fresa",
+          "title": "Batido de Fresa",
+          "emoji": "🎬🍓",
+          "tags": [
+            "Narrative + Music Video"
+          ],
+          "video": "",
+          "text": "",
+          "bg": "#FFE8EF",
+          "fg": "#C2174B",
+          "light": "#FFCCDB",
+          "pop": "#FF5C8A",
+          "drawings": [
+            "juice",
+            "wizard",
+            "skeleton"
+          ]
+        },
+        {
+          "slug": "van-leeuwen-spec",
+          "title": "Van Leeuwen Spec",
+          "emoji": "🎬🍦",
+          "tags": [
+            "Spec"
+          ],
+          "video": "",
+          "text": "",
+          "bg": "#FFF8CC",
+          "fg": "#7D5C00",
+          "light": "#FFEE94",
+          "pop": "#FFCB05",
+          "drawings": [
+            "president",
+            "wolf",
+            "juice"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cinematography",
+      "title": "Cinematography",
+      "items": [
+        {
+          "slug": "bazoingos-bazingies",
+          "title": "Bazoingo’s Bazingies",
+          "emoji": "🎥✨",
+          "tags": [
+            "Cinematography"
+          ],
+          "video": "",
+          "text": "",
+          "bg": "#FFEEDD",
+          "fg": "#AF4400",
+          "light": "#FFD8B5",
+          "pop": "#FF8A33",
+          "drawings": [
+            "star",
+            "president",
+            "wolf"
+          ]
+        },
+        {
+          "slug": "chessmate",
+          "title": "Chessmate",
+          "emoji": "🎥♟",
+          "tags": [
+            "Cinematography"
+          ],
+          "video": "",
+          "text": "",
+          "bg": "#DFFAEF",
+          "fg": "#00704F",
+          "light": "#B8F1DB",
+          "pop": "#1FCF98",
+          "drawings": [
+            "juice",
+            "skeleton",
+            "star"
+          ]
+        },
+        {
+          "slug": "luca",
+          "title": "Luca",
+          "emoji": "🎥🎞",
+          "tags": [
+            "Cinematography"
+          ],
+          "video": "",
+          "text": "",
+          "bg": "#F3E8FF",
+          "fg": "#7424CF",
+          "light": "#E3CDFF",
+          "pop": "#A866FF",
+          "drawings": [
+            "skeleton",
+            "wolf",
+            "president"
+          ]
+        },
+        {
+          "slug": "start-a-wave",
+          "title": "Start A Wave",
+          "emoji": "🎥🌊",
+          "tags": [
+            "Cinematography"
+          ],
+          "video": "",
+          "text": "",
+          "bg": "#E4F1FF",
+          "fg": "#0A58C2",
+          "light": "#C9E2FF",
+          "pop": "#3D9BFF",
+          "drawings": [
+            "wolf",
+            "wizard",
+            "juice"
+          ]
+        },
+        {
+          "slug": "legit",
+          "title": "Legit",
+          "emoji": "🎥💯",
+          "tags": [
+            "Cinematography"
+          ],
+          "video": "",
+          "text": "",
+          "bg": "#EBFAD9",
+          "fg": "#386E00",
+          "light": "#D3F2AF",
+          "pop": "#7CCB2F",
+          "drawings": [
+            "juice",
+            "star",
+            "skeleton"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "photos",
+      "title": "Photos",
+      "items": [
+        {
+          "slug": "photos",
+          "title": "Photos",
+          "emoji": "📷🎞",
+          "tags": [
+            "Photography"
+          ],
+          "kind": "photos",
+          "text": "",
+          "bg": "#DDF8FA",
+          "fg": "#006A72",
+          "light": "#B3EEF2",
+          "pop": "#1FC4CE",
+          "drawings": [
+            "president",
+            "skeleton",
+            "wolf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "art",
+      "title": "Graphic Design + Art",
+      "items": [
+        {
+          "slug": "wizard",
+          "title": "Wizard",
+          "emoji": "🧙⚡",
+          "tags": [
+            "Art",
+            "Color"
+          ],
+          "kind": "art",
+          "drawings": [
+            "wizard"
+          ],
+          "text": "",
+          "bg": "#E9EAFF",
+          "fg": "#3B3AD6",
+          "light": "#D0D2FF",
+          "pop": "#6A68FF"
+        },
+        {
+          "slug": "biker-wolf",
+          "title": "Biker Wolf",
+          "emoji": "🐺🔥",
+          "tags": [
+            "Art",
+            "Color"
+          ],
+          "kind": "art",
+          "drawings": [
+            "wolf"
+          ],
+          "text": "",
+          "bg": "#FFF1D9",
+          "fg": "#8A5200",
+          "light": "#FFDFAD",
+          "pop": "#FFB03B"
+        },
+        {
+          "slug": "skeleton-violinist",
+          "title": "Skeleton Violinist",
+          "emoji": "💀🎻",
+          "tags": [
+            "Art",
+            "Color"
+          ],
+          "kind": "art",
+          "drawings": [
+            "skeleton"
+          ],
+          "text": "",
+          "bg": "#FFE9E3",
+          "fg": "#BF2B0F",
+          "light": "#FFCFC2",
+          "pop": "#FF6240"
+        },
+        {
+          "slug": "ecto-cooler",
+          "title": "Ecto Cooler",
+          "emoji": "🧃👻",
+          "tags": [
+            "Art",
+            "Color"
+          ],
+          "kind": "art",
+          "drawings": [
+            "juice"
+          ],
+          "text": "",
+          "bg": "#F8F9CF",
+          "fg": "#5F6000",
+          "light": "#EDEF9A",
+          "pop": "#D9DC1F"
+        },
+        {
+          "slug": "president-booger-puss",
+          "title": "President Booger-Puss",
+          "emoji": "🎩👃",
+          "tags": [
+            "Art",
+            "Ink"
+          ],
+          "kind": "art",
+          "drawings": [
+            "president"
+          ],
+          "text": "",
+          "bg": "#FFE6F8",
+          "fg": "#AD1787",
+          "light": "#FFC9EF",
+          "pop": "#FF66CC"
+        },
+        {
+          "slug": "star-tongue",
+          "title": "Star Tongue",
+          "emoji": "⭐👅",
+          "tags": [
+            "Art",
+            "Ink"
+          ],
+          "kind": "art",
+          "drawings": [
+            "star"
+          ],
+          "text": "",
+          "bg": "#E0F5FF",
+          "fg": "#00619A",
+          "light": "#BDE8FF",
+          "pop": "#1FB2FF"
+        },
+        {
+          "slug": "nr-logo",
+          "title": "NR Logo",
+          "emoji": "✏✨",
+          "tags": [
+            "Graphic Design"
+          ],
+          "kind": "art",
+          "drawings": [
+            "logo"
+          ],
+          "text": "",
+          "bg": "#EFEFEF",
+          "fg": "#333333",
+          "light": "#DADADA",
+          "pop": "#9A9A9A"
+        }
+      ]
+    }
+  ],
+  "drawings": {
+    "wizard": {
+      "file": "wizard.webp",
+      "size": [
+        1020,
+        675
+      ],
+      "width": 390,
+      "color": true,
+      "alt": "Marker drawing of a shouting wizard in a blue starry robe, casting lightning from one hand"
+    },
+    "juice": {
+      "file": "juice.webp",
+      "size": [
+        482,
+        813
+      ],
+      "width": 150,
+      "color": true,
+      "alt": "Marker drawing of a Hi-C Ecto Cooler juice box"
+    },
+    "star": {
+      "file": "star.webp",
+      "size": [
+        771,
+        876
+      ],
+      "width": 236,
+      "color": false,
+      "alt": "Ink drawing of a man in a wide stance with a star bursting off his tongue"
+    },
+    "president": {
+      "file": "president.webp",
+      "size": [
+        746,
+        876
+      ],
+      "width": 236,
+      "color": false,
+      "alt": "Ink drawing of a grinning man in a suit behind a nameplate that reads President Booger-Puss"
+    },
+    "skeleton": {
+      "file": "skeleton.webp",
+      "size": [
+        727,
+        876
+      ],
+      "width": 222,
+      "color": true,
+      "alt": "Colored drawing of a white-haired skeleton in red robes playing the violin"
+    },
+    "wolf": {
+      "file": "wolf.webp",
+      "size": [
+        846,
+        876
+      ],
+      "width": 268,
+      "color": true,
+      "alt": "Marker drawing of a wild-eyed wolf in a green helmet riding a flaming chopper"
+    },
+    "logo": {
+      "file": "nr-logo.webp",
+      "size": [
+        755,
+        676
+      ],
+      "width": 236,
+      "color": false,
+      "alt": "Hand-drawn 3D letters N and R standing on a round base"
+    }
+  }
+}
