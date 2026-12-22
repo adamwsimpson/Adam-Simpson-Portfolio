@@ -14,10 +14,10 @@ const vars = c => `--bg:${c.bg};--fg:${c.fg};--light:${c.light};--pop:${c.pop}`;
 const ticker = text => `<div class="ticker" aria-hidden="true"><div class="ticker__inner"><span>${esc(text)}&nbsp;*&nbsp;</span></div></div>`;
 // Three slightly different wobbles. Swapping between them makes the lines "boil".
 const inks = [1, 2, 3].map(n => `<filter id="ink${n}" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".017 .024" numOctaves="2" seed="${n * 9}"/><feDisplacementMap in="SourceGraphic" scale="4.6" xChannelSelector="R" yChannelSelector="G"/></filter>`).join('');
-const mood = bg => bg === '#0B0B0B' ? 'plain night' : bg === '#FFFFFF' ? 'plain' : '';
+const mood = bg => bg === '#0B0B0B' ? 'night' : '';
 const mark = cls => `<svg class="${cls}" viewBox="-10 -10 1235 1100" aria-hidden="true"><use href="#logo"/></svg>`;
 const popups = (p, root) => `<span class="popups" aria-hidden="true"><img class="popup popup--wizard" src="${root}/assets/img/wizard.webp" width="1020" height="675" alt="">${p.juice ? `<img class="popup popup--juice" src="${root}/assets/img/juice.webp" width="482" height="813" alt="">` : ''}</span>`;
-const row = (p, i, root) => `<a class="row" href="${root}/works/${p.slug}.html" style="--row-bg:${p.hover.bg};--row-fg:${p.hover.fg};--i:${i}">
+const row = (p, i, root) => `<a class="row" href="${root}/works/${p.slug}.html" style="--row-bg:${p.bg};--row-fg:${p.fg};--i:${i}">
   <span class="row__tint"></span>
   <span class="row__lead"><span class="row__num">${numbers.get(p.slug)}</span><span class="row__emoji" aria-hidden="true">${p.emoji}</span></span>
   <span class="row__title">${esc(p.title)}</span>
@@ -29,7 +29,7 @@ const row = (p, i, root) => `<a class="row" href="${root}/works/${p.slug}.html" 
 // The film strip: one frame per project, tilted a little more each time so it reads as animation.
 // A project can show its own still here: put "still": "name.jpg" in site.json and the file in assets/img.
 const tilts = [-9, -4, 2, 8, 3, -3, -8, -2, 5];
-const film = root => items.map((p, i) => `<a class="film__cell" tabindex="-1" href="${root}/works/${p.slug}.html" style="--row-bg:${p.hover.bg};--row-fg:${p.hover.fg}"><span>${p.still ? `<img class="film__still" src="${root}/assets/img/${esc(p.still)}" alt="">` : `<img src="${root}/assets/img/${p.juice ? 'juice' : 'wizard'}.webp" style="rotate:${tilts[i % tilts.length]}deg" alt="">`}</span></a>`).join('');
+const film = root => items.map((p, i) => `<a class="film__cell" tabindex="-1" href="${root}/works/${p.slug}.html" style="--row-bg:${p.bg};--row-fg:${p.fg}"><span>${p.still ? `<img class="film__still" src="${root}/assets/img/${esc(p.still)}" alt="">` : `<img src="${root}/assets/img/${p.juice ? 'juice' : 'wizard'}.webp" style="rotate:${tilts[i % tilts.length]}deg" alt="">`}</span></a>`).join('');
 
 function page({ file, root, title, nav = '', colors, description, body }) {
   const heading = title ? `${title} · ${site.name}` : site.name;
@@ -75,7 +75,6 @@ function page({ file, root, title, nav = '', colors, description, body }) {
 <div class="shell">
   <header class="top">
     <a class="top__logo magnet" href="${root}/index.html" aria-label="${esc(site.name)}, home"><span class="magnet__in">${mark('logo')}</span></a>
-    <span class="top__note" aria-hidden="true">${esc(site.note)}</span>
     <nav class="top__nav" aria-label="Main">
       <span class="magnet"><a class="pill magnet__in" href="${root}/index.html" data-nav="works">Works</a></span>
       <span class="magnet"><a class="pill magnet__in" href="${root}/works/photos.html" data-nav="photos">Photos</a></span>
@@ -135,7 +134,7 @@ page({
 </section>
 <section class="skills enter">
   <h2 class="label">Things I’ve made</h2>
-  <p class="chips chips--big">${items.map(p => `<a href="./works/${p.slug}.html" style="--row-bg:${p.hover.bg};--row-fg:${p.hover.fg}">${esc(p.title)}</a>`).join(' ')}</p>
+  <p class="chips chips--big">${items.map(p => `<a href="./works/${p.slug}.html" style="--row-bg:${p.bg};--row-fg:${p.fg}">${esc(p.title)}</a>`).join(' ')}</p>
 </section>`,
 });
 

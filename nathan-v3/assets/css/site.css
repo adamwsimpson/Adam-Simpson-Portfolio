@@ -35,7 +35,7 @@ main:focus { outline: 0; }
 /* ---------- frame ---------- */
 @keyframes buzz { 50% { transform: translateX(2px) rotate(3deg); } 100% { transform: translateX(-2px) rotate(-3deg); } }
 
-.shell { position: relative; z-index: 10; margin-right: var(--film); padding: 0 var(--gutter); min-height: 100vh; display: flex; flex-direction: column; }
+.shell { position: relative; z-index: 10; margin-left: var(--film); padding: 0 var(--gutter); min-height: 100vh; display: flex; flex-direction: column; }
 main { flex: 1; }
 .top { display: flex; align-items: center; gap: 22px; padding-top: 34px; }
 .top__nav { display: flex; gap: 6px; margin-left: 14px; }

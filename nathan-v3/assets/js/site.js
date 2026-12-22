@@ -134,7 +134,7 @@
     const k = Math.min(devicePixelRatio || 1, 2), w = burst.width = innerWidth * k, h = burst.height = innerHeight * k;
     const g = burst.getContext('2d'), points = 13, dip = 0.6;
     x *= k; y *= k;
-    const reach = Math.hypot(Math.max(x, w - x), Math.max(y, h - y)) / (dip * Math.cos(Math.PI / points)) * 1.16;
+    const reach = Math.hypot(Math.max(x, w - x), Math.max(y, h - y)) / (dip * Math.cos(Math.PI / points)) * 1.02;
     const start = performance.now(), time = 780;
     return new Promise(done => {
       // The timer is a backstop: hidden tabs do not get animation frames.
@@ -148,34 +148,12 @@
         g.fillStyle = color;
         g.beginPath();
         for (let i = 0; i < points * 2; i++) {
-          const r = (i % 2 ? size * dip : size) * (1 + 0.09 * Math.sin(i * 7.3)), a = turn + i * Math.PI / points;
+          const r = i % 2 ? size * dip : size, a = turn + i * Math.PI / points;
           g.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r);
         }
-        g.closePath();
         g.fill();
-        if (t < 0.97) { g.lineWidth = 7 * k; g.lineJoin = 'round'; g.strokeStyle = '#0b0b0b'; g.stroke(); }
         t < 1 ? requestAnimationFrame(draw) : finish();
       });
-    });
-  }
-
-  /* ---------- Nathan's own doodles fly out of every click ---------- */
-  const art = new URL('../img/', document.currentScript.src);
-  const doodles = ['spark-1', 'spark-2', 'spark-3', 'spark-4', 'squiggle', 'spark-1', 'ribbon', 'spark-2'];
-  doodles.forEach(n => { new Image().src = new URL(`${n}.webp`, art); });
-  function scatter(x, y) {
-    if (calm.matches) return;
-    doodles.forEach((n, i) => {
-      const img = new Image(), a = (i / doodles.length + Math.random() * 0.09) * Math.PI * 2, far = 120 + Math.random() * 150;
-      img.src = new URL(`${n}.webp`, art); img.className = 'doodle'; img.alt = '';
-      img.style.left = `${x}px`; img.style.top = `${y}px`;
-      document.body.append(img);
-      const end = `translate(-50%, -50%) translate(${Math.cos(a) * far}px, ${Math.sin(a) * far}px)`;
-      img.animate([
-        { transform: 'translate(-50%, -50%) scale(.2)', opacity: 1 },
-        { transform: `${end} scale(1) rotate(${Math.random() * 80 - 40}deg)`, opacity: 1, offset: 0.6 },
-        { transform: `${end} scale(.5) rotate(90deg)`, opacity: 0 },
-      ], { duration: 850, easing: 'cubic-bezier(.15,.8,.3,1)' }).finished.catch(() => {}).then(() => img.remove());
     });
   }
 
@@ -228,8 +206,6 @@
     page.classList.add('leave');
     root.style.setProperty('--fg', fg);
     const filled = flood(bg, x, y);
-    scatter(x, y);
-    root.classList.add('flat');
     await wait(calm.matches ? 0 : 300);
     if (id !== trip) return;
 
@@ -245,8 +221,6 @@
     if (id !== trip) return;
 
     root.style.setProperty('--bg', bg);
-    root.classList.remove('flat');
-    root.classList.toggle('plain', bg === '#FFFFFF' || bg === '#0B0B0B');
     root.classList.toggle('night', bg === '#0B0B0B');
     $('meta[name=theme-color]').content = bg;
     burst.getContext('2d').clearRect(0, 0, burst.width, burst.height);

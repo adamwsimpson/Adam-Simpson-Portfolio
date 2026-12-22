@@ -1,4 +1,4 @@
-/* Nathan's hand: ink lines, marker color, puffy letters and his own doodles.
+/* Nathan's hand: ink lines, puffy letters and hand lettering.
    Projects (rows, tags, popups, video and photo boxes) and the cursor keep
    the clean look from site.css on purpose.
    Sits on top of site.css. Remove this file's <link> to get the clean look back. */
@@ -7,13 +7,9 @@
 @font-face { font-family: Caveat; src: url(../fonts/caveat.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: Schoolbell; src: url(../fonts/schoolbell.woff2) format("woff2"); font-display: swap; }
 
-:root { --ink: #0b0b0b; --face: #fff; --side3d: var(--ink); --line: 2.8px; }
-:root.night { --side3d: var(--pop); }
+:root { --ink: var(--fg); --face: #fff; --side3d: var(--ink); --line: 2.8px; }
+:root.night { --ink: #0b0b0b; --side3d: var(--pop); }
 body { font: 400 19px/1.5 Schoolbell, "Gochi Hand", cursive; }
-
-/* marker texture over any page that has a color */
-body::before { content: ""; position: fixed; inset: 0; z-index: 2; background: url(../img/marker.webp) center / 1500px 900px; opacity: .55; transition: opacity .35s; pointer-events: none; }
-.plain body::before, .flat body::before { opacity: 0; transition-duration: 0s; }
 
 /* ---------- ink lines: drawn on a layer behind the text, then roughed up ---------- */
 .pill, .chips--big > * { position: relative; border-color: transparent !important; background: none !important; isolation: isolate; }
@@ -60,9 +56,6 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 2; background: u
 
 .frame p, .stills div { font-family: "Caveat Brush", cursive; }
 .stills div { font-size: 28px; }
-
-/* ---------- doodles thrown out by a click ---------- */
-.doodle { position: fixed; z-index: 4000; width: auto; height: auto; max-width: 130px; pointer-events: none; }
 
 @media (max-width: 767px) {
   .row__title { font-size: 34px; }

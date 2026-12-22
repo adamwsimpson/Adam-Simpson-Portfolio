@@ -2,10 +2,10 @@
 
 /* ---------- film strip ----------
    Four sprocket holes per frame, like real 35mm. They are cut out with a mask, so the page color shows through. */
-.film { position: fixed; inset: 0 0 0 auto; z-index: 20; width: var(--film); overflow: hidden; }
+.film { position: fixed; inset: 0 auto 0 0; z-index: 20; width: var(--film); overflow: hidden; }
 .film__roll { will-change: transform; }
 .film__cell {
-  display: block; height: 80px; padding: 4px 21px; background: #0b0b0b; text-decoration: none;
+  display: block; height: 80px; padding: 4px 21px; background: var(--fg); text-decoration: none;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='20'%3E%3Cpath fill-rule='evenodd' d='M0 0H104V20H0zM8 4.5h5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM91 4.5h5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z'/%3E%3C/svg%3E") 0 0 / 104px 20px;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='20'%3E%3Cpath fill-rule='evenodd' d='M0 0H104V20H0zM8 4.5h5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM91 4.5h5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z'/%3E%3C/svg%3E") 0 0 / 104px 20px;
 }
@@ -21,26 +21,26 @@
 /* ---------- header ---------- */
 .top__logo { flex: none; text-decoration: none; }
 .top__logo .magnet__in { display: block; }
-.top__note { font: 25px/1 "Gochi Hand", cursive; rotate: -7deg; margin: 26px 0 0 -14px; white-space: nowrap; text-decoration: underline wavy 1.5px var(--pop); text-underline-offset: 7px; }
 .ticket {
-  margin-left: auto; display: flex; align-items: center; min-height: 56px; background: #f6df33; color: #0b0b0b; text-decoration: none; white-space: nowrap; rotate: 2deg;
+  margin-left: auto; display: flex; align-items: center; min-height: 56px; background: var(--light); color: var(--fg); text-decoration: none; white-space: nowrap; rotate: 2deg;
   -webkit-mask: radial-gradient(circle 8px at 0 50%, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 8px at 100% 50%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat;
   mask: radial-gradient(circle 8px at 0 50%, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 8px at 100% 50%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat;
   transition: rotate .3s var(--spring), scale .3s var(--spring);
 }
+.night .ticket { background: var(--pop); color: #0b0b0b; }
 .ticket:hover { rotate: -2deg; scale: 1.05; }
-.ticket__stub { font: 17px/1 "Gochi Hand", cursive; padding: 20px 14px 20px 22px; border-right: 2px dashed #0b0b0b; }
+.ticket__stub { font: 17px/1 "Gochi Hand", cursive; padding: 20px 14px 20px 22px; border-right: 2px dashed currentColor; }
 .ticket__name { font: 25px/1 "Caveat Brush", cursive; padding: 0 26px 0 14px; }
 
 /* ---------- end card ---------- */
-.foot { --card: #0b0b0b; --on: #fff; --shade: #f2b51d; position: relative; margin: clamp(170px, 19vw, 290px) calc(var(--gutter) * -1) 0; padding: clamp(34px, 4.6vw, 70px) var(--gutter) 30px; color: var(--on); isolation: isolate; }
+.foot { --card: var(--fg); --on: #fff; --shade: var(--pop); position: relative; margin: clamp(170px, 19vw, 290px) calc(var(--gutter) * -1) 0; padding: clamp(34px, 4.6vw, 70px) var(--gutter) 30px; color: var(--on); isolation: isolate; }
 .night .foot { --card: #f2b51d; --on: #0b0b0b; --shade: #0b0b0b; }
 /* solid card, with only its top edge torn by hand */
 .foot { background: linear-gradient(var(--card), var(--card)) 0 100% / 100% calc(100% - 9px) no-repeat; }
-.foot::before { content: ""; position: absolute; inset: 0 -4px auto -12px; height: 26px; z-index: -1; background: var(--card); filter: url(#ink2); }
+.foot::before { content: ""; position: absolute; inset: 0 0 auto -4px; height: 26px; z-index: -1; background: var(--card); filter: url(#ink2); }
 .foot__wizard { position: absolute; right: calc(var(--gutter) - 8px); top: 0; width: min(43%, 520px); height: auto; translate: 0 -56%; rotate: 3deg; }
 .foot__lead {
-  font: clamp(70px, 10vw, 156px)/1.02 "Bagel Fat One", "Arial Rounded MT Bold", sans-serif; color: #fff; -webkit-text-stroke: clamp(5px, .6vw, 9px) #0b0b0b; paint-order: stroke fill;
+  font: clamp(70px, 10vw, 156px)/1.02 "Bagel Fat One", "Arial Rounded MT Bold", sans-serif; color: #fff; -webkit-text-stroke: clamp(5px, .6vw, 9px) var(--ink); paint-order: stroke fill;
   text-shadow: -2px 1px 0 var(--shade), -4px 2px 0 var(--shade), -6px 3px 0 var(--shade), -8px 4px 0 var(--shade), -10px 5px 0 var(--shade), -12px 7px 0 var(--shade); padding-left: 10px;
 }
 .foot__row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 18px; }
@@ -65,14 +65,13 @@
   .film__cell span { height: 52px; }
   .top { padding-top: 18px; gap: 12px 16px; }
   .top .logo { width: 84px; }
-  .top__note { margin-left: -6px; font-size: 22px; }
-  .top__nav { flex-wrap: wrap; }
+    .top__nav { flex-wrap: wrap; }
   .top__nav { gap: 5px; }
   .top .pill { padding: 5px 11px; font-size: 20px; min-height: 40px; }
   .ticket { margin: 4px 0 0; }
   .foot__wizard { width: 62%; translate: 0 -72%; right: 4px; }
   .foot { margin-top: 200px; }
-  .foot::before { right: 0; }
+  .foot::before { left: 0; }
 }
 @media (max-width: 767px), (hover: none) { .side__tip { left: 0; top: calc(100% + 8px); translate: 0; } }
 @media print { .film, .foot__wizard { display: none; } }
