@@ -53,6 +53,15 @@ const screen = (p, root) => `<section class="frame enter"${p.video ? ` data-play
 const gallery = (names, root) => `<section class="gallery enter">${names.map(d => `<figure class="gallery__${d}">${picture(d, root, '', site.drawings[d].alt)}</figure>`).join('')}</section>`;
 const playLink = p => `<a class="play" href="${esc(p.video)}"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="37"/><path d="M32 24l26 16-26 16z"/></svg><span>Watch on ${player(p.video).on}</span></a>`;
 
+// Email and "social" in site.json become the round buttons at the top right and the links at the bottom.
+const icons = {
+  email: '<path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M3 5.5h18v13H3zM3 6l9 7 9-7"/>',
+  instagram: '<g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17" cy="7" r="1.2" fill="currentColor"/>',
+  vimeo: '<path fill="currentColor" d="M23.977 6.417c-.105 2.338-1.739 5.543-4.894 9.609-3.268 4.247-6.026 6.37-8.29 6.37-1.409 0-2.578-1.294-3.553-3.881L5.322 11.401C4.603 8.817 3.834 7.523 3.01 7.523c-.179 0-.806.378-1.881 1.132L0 7.198a315.06 315.06 0 0 0 3.501-3.128C5.08 2.702 6.266 1.985 7.055 1.911c1.867-.18 3.016 1.1 3.447 3.838.465 2.953.789 4.789.971 5.507.539 2.45 1.131 3.674 1.776 3.674.502 0 1.256-.796 2.265-2.385 1.004-1.589 1.54-2.797 1.612-3.628.144-1.371-.395-2.061-1.614-2.061-.574 0-1.167.121-1.777.391 1.186-3.868 3.434-5.757 6.762-5.637 2.473.06 3.628 1.664 3.493 4.797z"/>',
+};
+const reach = [...(site.email ? [{ name: 'Email', url: `mailto:${site.email}`, icon: 'email', bg: '#DFFAEF', fg: '#00704F' }] : []), ...site.social];
+const away = x => x.url.startsWith('http') ? ' target="_blank" rel="noopener"' : '';
+
 function page({ file, root, title, nav = '', colors, description, body }) {
   const heading = title ? `${title} · ${site.name}` : site.name;
   const html = `<!DOCTYPE html>
@@ -101,6 +110,9 @@ function page({ file, root, title, nav = '', colors, description, body }) {
     <nav class="top__nav" aria-label="Main">
 ${menu(root).map(([href, text, id, look]) => `      <span class="magnet"><a class="pill magnet__in" href="${href}" data-nav="${id}" style="--row-bg:${look.bg};--row-fg:${look.fg}">${esc(text)}</a></span>`).join('\n')}
     </nav>
+    <div class="top__social">
+${reach.map(x => `      <span class="magnet"><a class="pill magnet__in" href="${esc(x.url)}"${away(x)} aria-label="${esc(x.name)}" title="${esc(x.name)}" style="--row-bg:${x.bg};--row-fg:${x.fg}"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[x.icon]}</svg></a></span>`).join('\n')}
+    </div>
   </header>
 
   <main id="page" tabindex="-1" data-nav="${nav}" data-bg="${colors.bg}" data-fg="${colors.fg}" data-light="${colors.light}" data-pop="${colors.pop}">
@@ -114,6 +126,7 @@ ${site.email ? `    <p class="foot__row"><a class="foot__mail" href="mailto:${es
       <button class="side__copy" type="button" data-copy="${esc(site.email)}">copy<span class="side__tip" role="status"></span></button></p>
 ` : '    <p class="foot__row foot__soon">Email coming soon</p>\n'}    <ul class="foot__links">
 ${menu(root).map(([href, text]) => `      <li><a href="${href}">${esc(text)}</a></li>`).join('\n')}
+${site.social.map(x => `      <li><a href="${esc(x.url)}"${away(x)}>${esc(x.name)}</a></li>`).join('\n')}
     </ul>
     <p class="foot__end">© ${new Date().getFullYear()} ${esc(site.name)}</p>
   </footer>

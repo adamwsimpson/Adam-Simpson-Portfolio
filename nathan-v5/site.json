@@ -5,7 +5,7 @@
     "Cinematographer",
     "Editor"
   ],
-  "email": "",
+  "email": "nathanmrosenstein01@gmail.com",
   "colors": {
     "bg": "#FFFFFF",
     "fg": "#0B0B0B",
@@ -919,5 +919,21 @@
     "trip",
     "photos",
     "shot-in-the-dark"
+  ],
+  "social": [
+    {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/led_zippline/",
+      "icon": "instagram",
+      "bg": "#FFE6F8",
+      "fg": "#AD1787"
+    },
+    {
+      "name": "Vimeo",
+      "url": "https://vimeo.com/user128575212",
+      "icon": "vimeo",
+      "bg": "#E0F5FF",
+      "fg": "#00619A"
+    }
   ]
 }
