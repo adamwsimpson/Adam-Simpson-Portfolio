@@ -131,7 +131,7 @@ page({
   body: `${ticker([site.name, ...site.roles].join(' * '))}
 <h1 class="sr">${esc(site.name)}: ${esc(roles.toLowerCase())}</h1>
 ${site.groups.map((g, n) => `<section class="works" id="${g.id}">
-  <div class="works__top enter"><div><h2 class="works__title"><a href="./${g.file}">${esc(g.title)}</a>${g.items.length > 1 ? `<a class="pill" href="./${g.file}" aria-label="See all of ${esc(g.title)}">See all ${g.items.length}</a>` : ''}</h2><p>${esc(g.text)}</p></div>${n ? '' : `<a class="ticket" href="./works/${spotlight.slug}.html"><span class="ticket__stub">now showing</span><span class="ticket__name">${esc(spotlight.title)}</span></a>`}</div>
+  <div class="works__top enter"><h2 class="label"><a href="./${g.file}">${esc(g.title)}</a></h2>${n ? '' : `<a class="ticket" href="./works/${spotlight.slug}.html"><span class="ticket__stub">now showing</span><span class="ticket__name">${esc(spotlight.title)}</span></a>`}</div>
 ${g.items.map((slug, i) => row(site.projects[slug], i, '.', site.groups.slice(0, n).reduce((t, x) => t + x.items.length, 0) + i + 1)).join('\n')}
 </section>`).join('\n')}`,
 });

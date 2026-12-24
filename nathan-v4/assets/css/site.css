@@ -63,11 +63,6 @@ main { flex: 1; }
 
 /* ---------- project rows ---------- */
 .works + .works { margin-top: clamp(60px, 6.4vw, 96px); }
-.works__title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font: clamp(36px, 3.7vw, 54px)/1.1 "Caveat Brush", cursive; }
-.works__title a { text-decoration: none; }
-.works__title a:first-child:hover { text-decoration: underline wavy 2px var(--pop); text-underline-offset: .16em; }
-.works__title .pill { min-height: 0; padding: 5px 14px; font-size: 17px; }
-.works__top p { margin: 4px 0 16px; font-size: 19px; font-weight: 400; }
 .label { font: 20px/1.3 Belleza, serif; margin-bottom: 9px; display: flex; align-items: center; gap: 9px; }
 .label a { text-decoration: none; }
 .label a:hover { font-style: italic; }
