@@ -43,7 +43,7 @@
 }
 .foot__row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 18px; }
 .foot__soon { font: clamp(24px, 2.6vw, 36px)/1.2 Belleza, serif; }
-.foot__mail { font: clamp(28px, 3.4vw, 48px)/1.15 Belleza, serif; text-decoration: underline wavy 2px var(--shade); text-underline-offset: .16em; transition: transform .3s var(--spring); transform-origin: left; }
+.foot__mail { font: clamp(28px, 3.4vw, 48px)/1.15 Belleza, serif; text-decoration: underline 1px; text-underline-offset: .16em; transition: transform .3s var(--spring); transform-origin: left; }
 .foot__mail:hover { transform: skewX(-10deg); }
 .side__copy { position: relative; font: 19px/1.2 Belleza, serif; border: 1px solid currentColor; border-radius: 99px; padding: 10px 17px; }
 .side__tip { position: absolute; left: calc(100% + 10px); top: 50%; translate: 0 -50%; white-space: nowrap; opacity: 0; transform: translateX(-10px); transition: .25s var(--spring); pointer-events: none; }
@@ -52,6 +52,13 @@
 .foot__end { font-size: 16px; margin-top: 12px; }
 
 .top .pill { font-size: 18px; padding: 8px 14px; }
+.top__social { display: flex; gap: 6px; margin-left: auto; }
+.top__social .pill { justify-content: center; width: 43px; padding: 0; }
+.top__social svg { display: block; width: 20px; height: 20px; }
+/* the dot would cover such small icons, so these use the normal hand pointer */
+.has-cursor .top__social :is(a, a *) { cursor: pointer !important; }
+:root:has(.top__social a:hover) .cursor i { opacity: 0; }
+@media (max-width: 900px) { .top { gap: 14px; } .top .logo { width: 84px; } .top__nav { margin-left: 0; } }
 
 @media (max-width: 767px) {
   .film { position: relative; inset: auto; width: 100%; height: 84px; }
@@ -62,6 +69,10 @@
   .top .logo { width: 72px; }
   .top__nav { gap: 5px; margin-left: 0; }
   .top .pill { padding: 5px 12px; font-size: 18px; min-height: 40px; }
+  /* logo and round buttons on the first line, menu on the second */
+  .top__nav { order: 3; width: 100%; }
+  .top__social .pill { width: 40px; padding: 0; }
+  .foot__mail { font-size: min(6vw, 28px); }
   .foot__rider { width: 52%; right: 14px; }
   .foot { margin-top: 270px; }
   .row__emoji { word-break: break-all; }
