@@ -47,7 +47,7 @@ function player(url) {
   return youtube ? { on: 'YouTube', src: `https://www.youtube-nocookie.com/embed/${id}?rel=0` } : { on: 'Vimeo', src: `https://player.vimeo.com/video/${id}?dnt=1` };
 }
 // A film without a video yet can show a still: "frame": {"file", "alt"}, with the file in assets/photos.
-const screen = (p, root) => `<section class="frame enter"${p.video ? ` data-player="${player(p.video).src}" data-title="${esc(p.title)}"` : ''}>${p.video ? playLink(p) : `${p.frame ? `<img src="${root}/assets/photos/${p.frame.file}" alt="${esc(p.frame.alt)}">` : ''}<p>coming soon</p>`}</section>`;
+const screen = (p, root) => `<section class="frame enter"${p.video ? ` data-player="${player(p.video).src}" data-title="${esc(p.title)}"` : ''}>${p.poster ? `<img src="${root}/assets/stills/${p.poster}" alt="">` : ''}${p.video ? playLink(p) : `${p.frame ? `<img src="${root}/assets/photos/${p.frame.file}" alt="${esc(p.frame.alt)}">` : ''}<p>coming soon</p>`}</section>`;
 const gallery = (names, root) => `<section class="gallery enter">${names.map(d => `<figure class="gallery__${d}">${picture(d, root, '', site.drawings[d].alt)}</figure>`).join('')}</section>`;
 const playLink = p => `<a class="play" href="${esc(p.video)}"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="37"/><path d="M32 24l26 16-26 16z"/></svg><span>Watch on ${player(p.video).on}</span></a>`;
 
@@ -131,7 +131,7 @@ page({
   body: `${ticker([site.name, ...site.roles].join(' * '))}
 <h1 class="sr">${esc(site.name)}: ${esc(roles.toLowerCase())}</h1>
 ${site.groups.map((g, n) => `<section class="works" id="${g.id}">
-  <div class="works__top enter"><h2 class="label"><a href="./${g.file}">${esc(g.title)}</a></h2>${n ? '' : `<a class="ticket" href="./works/${spotlight.slug}.html"><span class="ticket__stub">now showing</span><span class="ticket__name">${esc(spotlight.title)}</span></a>`}</div>
+  <div class="works__top enter"><div><h2 class="works__title"><a href="./${g.file}">${esc(g.title)}</a>${g.items.length > 1 ? `<a class="pill" href="./${g.file}" aria-label="See all of ${esc(g.title)}">See all ${g.items.length}</a>` : ''}</h2><p>${esc(g.text)}</p></div>${n ? '' : `<a class="ticket" href="./works/${spotlight.slug}.html"><span class="ticket__stub">now showing</span><span class="ticket__name">${esc(spotlight.title)}</span></a>`}</div>
 ${g.items.map((slug, i) => row(site.projects[slug], i, '.', site.groups.slice(0, n).reduce((t, x) => t + x.items.length, 0) + i + 1)).join('\n')}
 </section>`).join('\n')}`,
 });
@@ -160,19 +160,15 @@ const filmBlock = slug => {
   </div>
 </article>`;
 };
-const artwork = g => {
-  const pieces = g.items.map(slug => site.projects[slug]);
-  return `<h2 class="label enter">Drawings</h2>
-${gallery(pieces.find(p => p.kind === 'drawings').gallery, '.')}
-<h2 class="label enter">Graphic Design</h2>
-<section class="designs enter">${pieces.filter(p => p.kind === 'art').map(p => `<a href="./works/${p.slug}.html">${picture(p.drawings[0], '.', '', site.drawings[p.drawings[0]].alt)}<span>${esc(p.title)}</span></a>`).join('')}</section>`;
-};
+// Graphic design: every piece on one page. Pieces of the same project share a card and a page.
+const pieces = (p, root) => p.drawings.map((d, i) => `<figure>${picture(d, root, '', site.drawings[d].alt)}${p.captions ? `<figcaption>${esc(p.captions[i])}</figcaption>` : ''}</figure>`).join('');
+const designs = g => `<section class="designs enter">${g.items.map(slug => site.projects[slug]).map(p => `<a class="design${p.drawings.length > 1 ? ' design--wide' : ''}" href="./works/${p.slug}.html" style="--row-bg:${p.bg};--row-fg:${p.fg}"><span class="design__art">${p.drawings.map(d => picture(d, '.', '', site.drawings[d].alt)).join('')}</span><strong>${esc(p.title)}</strong><span>${esc(p.text)}</span></a>`).join('')}</section>`;
 const own = site.groups.filter(g => !g.file.startsWith('works/'));
 for (const g of own) {
   page({
-    file: g.file, root: '.', title: g.title, nav: g.id, colors: g, description: `${g.title} by ${site.name}.`,
-    body: `<section class="case case--title enter"><div class="case__intro"><h1><span class="emoji" aria-hidden="true">${g.emoji}</span> ${esc(g.title)}</h1></div></section>
-${g.id === 'art' ? artwork(g) : `<section class="reel">${g.items.map(filmBlock).join('\n')}</section>`}`,
+    file: g.file, root: '.', title: g.title, nav: g.id, colors: g, description: `${g.title} by ${site.name}. ${g.text}`,
+    body: `<section class="case case--title enter"><div class="case__intro"><h1><span class="emoji" aria-hidden="true">${g.emoji}</span> ${esc(g.title)}</h1><p>${esc(g.text)}</p></div></section>
+${g.id === 'design' ? designs(g) : `<section class="reel">${g.items.map(filmBlock).join('\n')}</section>`}`,
   });
 }
 
@@ -189,15 +185,16 @@ page({
 
 items.forEach((p, i) => {
   const next = items[(i + 1) % items.length];
-  const media = p.kind === 'art' ? '' : p.kind === 'drawings'
+  const grouped = p.kind === 'art' && p.drawings.length > 1;
+  const media = grouped ? `<section class="pieces enter">${pieces(p, '..')}</section>` : p.kind === 'art' ? '' : p.kind === 'drawings'
     ? gallery(p.gallery, '..')
     : p.kind === 'photos'
     ? `<section class="photos enter">${p.photos.map(x => `<figure><img src="../assets/photos/${x.file}" width="${x.size[0]}" height="${x.size[1]}" alt="${esc(x.alt)}"><figcaption>${esc(x.title).replace(/\*(.+?)\*/g, '<em>$1</em>')}${x.note ? ` <span>${esc(x.note)}</span>` : ''}</figcaption></figure>`).join('')}</section>`
     : screen(p, '..');
   page({
-    file: `works/${p.slug}.html`, root: '..', title: p.title, nav: p.group, colors: p, description: `${p.title}, by ${site.name}.`,
-    body: `<section class="case ${p.kind === 'art' ? 'case--art' : p.kind ? 'case--title' : 'case--film'} enter">
-  ${p.kind && p.kind !== 'art' ? '' : `<div class="case__art">${p.kind === 'art' ? picture(p.drawings[0], '..', 'case__piece', site.drawings[p.drawings[0]].alt) : popups(p, '..')}</div>`}
+    file: `works/${p.slug}.html`, root: '..', title: p.title, nav: p.group, colors: p, description: `${p.title}, by ${site.name}. ${p.text}`,
+    body: `<section class="case ${p.kind === 'art' && !grouped ? 'case--art' : p.kind ? 'case--title' : 'case--film'} enter">
+  ${grouped || p.kind && p.kind !== 'art' ? '' : `<div class="case__art">${p.kind === 'art' ? picture(p.drawings[0], '..', 'case__piece', site.drawings[p.drawings[0]].alt) : popups(p, '..')}</div>`}
   <div class="case__intro">
     <h1><span class="emoji" aria-hidden="true">${p.emoji}</span> ${esc(p.title)}</h1>
     ${p.text ? `<p>${esc(p.text)}</p>` : ''}

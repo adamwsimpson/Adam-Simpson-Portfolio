@@ -42,7 +42,7 @@
   const reel = $('.film__roll'), narrow = matchMedia('(max-width: 767px)');
   const film = { at: 0, size: 1 };
   const frames = [...reel.children];
-  for (let i = 0; i < 5; i++) reel.append(...frames.map(f => f.cloneNode(true)));
+  for (let i = 0; i < 2; i++) reel.append(...frames.map(f => f.cloneNode(true)));
   function measureFilm() { film.size = frames.length * frames[0][narrow.matches ? 'offsetWidth' : 'offsetHeight'] || 1; }
   function rollFilm(dt) {
     if (!calm.matches) film.at += dt * 0.012;
