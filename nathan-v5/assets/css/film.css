@@ -43,7 +43,7 @@
 }
 .foot__row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 18px; }
 .foot__soon { font: clamp(24px, 2.6vw, 36px)/1.2 Belleza, serif; }
-.foot__mail { font: clamp(28px, 3.4vw, 48px)/1.15 Belleza, serif; text-decoration: underline wavy 2px var(--shade); text-underline-offset: .16em; transition: transform .3s var(--spring); transform-origin: left; }
+.foot__mail { font: clamp(28px, 3.4vw, 48px)/1.15 Belleza, serif; text-decoration: underline 1px; text-underline-offset: .16em; transition: transform .3s var(--spring); transform-origin: left; }
 .foot__mail:hover { transform: skewX(-10deg); }
 .side__copy { position: relative; font: 19px/1.2 Belleza, serif; border: 1px solid currentColor; border-radius: 99px; padding: 10px 17px; }
 .side__tip { position: absolute; left: calc(100% + 10px); top: 50%; translate: 0 -50%; white-space: nowrap; opacity: 0; transform: translateX(-10px); transition: .25s var(--spring); pointer-events: none; }

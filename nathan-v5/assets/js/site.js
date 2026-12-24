@@ -40,29 +40,36 @@
     wall.style.setProperty('--px', drift.x.toFixed(4)); wall.style.setProperty('--py', drift.y.toFixed(4));
   }
 
-  /* ---------- home page, the store: pointing at a tape changes the channel; left alone, the TV flips by itself ---------- */
-  let surf;
+  /* ---------- home page, the store: the TV shows a project only while its tape (or the TV after it) is pointed at ---------- */
   function openStore() {
-    clearInterval(surf);
     const store = $('.store', page);
     if (!store) return;
-    const tapes = $$('.tape', store), set = $('.tv__set', store), snow = $('.tv__snow', store);
-    let at = 0, held = false;
+    const tapes = $$('.tape', store), set = $('.tv__set', store), snow = $('.tv__snow', store), home = set.href;
+    let at = -1, off;
     const tune = i => {
+      clearTimeout(off);
       if (i === at) return;
       at = i;
-      for (const key of ['bg', 'fg', 'light', 'pop']) store.style.setProperty(`--row-${key}`, tapes[i].style.getPropertyValue(`--row-${key}`));
+      const tape = tapes[i];
+      for (const key of ['bg', 'fg', 'light', 'pop']) {
+        if (tape) store.style.setProperty(`--row-${key}`, tape.style.getPropertyValue(`--row-${key}`));
+        else if (key === 'fg') store.style.removeProperty('--row-fg');
+      }
+      store.classList.toggle('playing', !!tape);
       $$('[data-i]', store).forEach(el => el.classList.toggle('on', +el.dataset.i === i));
-      set.href = tapes[i].href;
+      set.href = tape ? tape.href : home;
       if (!calm.matches) snow.animate([{ opacity: 1 }, { opacity: 0.85, offset: 0.5 }, { opacity: 0 }], { duration: 300 });
     };
+    // A short pause, so crossing the gap between two tapes does not switch the TV off.
+    const rest = () => { clearTimeout(off); off = setTimeout(tune, 220, -1); };
     tapes.forEach((tape, i) => {
-      tape.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { held = true; tune(i); } });
-      tape.addEventListener('focus', () => { held = true; tune(i); });
+      tape.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') tune(i); });
+      tape.addEventListener('pointerleave', rest);
+      tape.addEventListener('focus', () => { if (tape.matches(':focus-visible')) tune(i); });
+      tape.addEventListener('blur', rest);
     });
-    store.addEventListener('pointerenter', () => { held = true; });
-    store.addEventListener('pointerleave', () => { held = false; });
-    if (!calm.matches) surf = setInterval(() => { if (!held && !document.hidden) tune((at + 1) % tapes.length); }, 3600);
+    set.addEventListener('pointerenter', () => clearTimeout(off));
+    set.addEventListener('pointerleave', rest);
   }
 
   /* ---------- cursor ring, shrinks to a dot on anything clickable ---------- */

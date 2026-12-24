@@ -158,24 +158,25 @@ ${site.wall.map((x, i) => { const p = find(x.slug), src = shot(p, '.', x), title
 </section>
 ${doors}`,
 
-  // An old TV and a shelf of tapes. Pointing at a tape switches the channel.
-  store: () => { const tapes = site.shelf.map(find), on = i => i ? '' : ' on', pic = p => shot(p, '.', p.kind === 'photos' ? { photo: 'valet.webp' } : {});
-    return `<section class="store" style="${look(tapes[0])}">
+  // An old TV and a shelf of tapes. The TV only shows a project while you point at its tape.
+  // "shelf" in site.json lists projects, or a whole menu page such as "art" (its "tape" says how it looks on the shelf).
+  store: () => { const tapes = site.shelf.map(slug => { const g = site.groups.find(g => g.id === slug && g.tape); return g ? { ...g, ...g.tape } : find(slug); }), pic = p => p.screen ? '' : shot(p, '.', p.kind === 'photos' ? { photo: 'valet.webp' } : {});
+    return `<section class="store">
   <div class="tv enter">
     <i class="star"></i>
-    ${tapes.map((p, i) => `<span class="tv__cast${on(i)}" data-i="${i}">${cast(p.kind === 'art' ? ['wizard', 'wolf', 'juice'] : p.drawings)}</span>`).join('')}
+    ${tapes.map((p, i) => `<span class="tv__cast" data-i="${i}">${cast(p.drawings)}</span>`).join('')}
     <svg class="tv__antenna" viewBox="0 0 200 90" aria-hidden="true"><path d="M96 88L44 12M104 88L160 6"/><circle cx="44" cy="12" r="7"/><circle cx="160" cy="6" r="6"/></svg>
-    <a class="tv__set" href="${link(tapes[0], '.')}" tabindex="-1" aria-hidden="true">
-      <span class="tv__screen">${tapes.map((p, i) => `<span class="tv__show${on(i)}" data-i="${i}" style="${look(p)}">${pic(p) ? `<img src="${pic(p)}" alt="" style="${p.tv === 'fit' ? 'object-fit:contain' : `scale:${p.kind ? 1 : p.tv || p.zoom || 1}`}">` : picture(p.drawings.at(-1), '.', 'tv__piece')}</span>`).join('')}<span class="tv__snow"></span></span>
+    <a class="tv__set" href="./${site.groups[0].file}" tabindex="-1" aria-hidden="true">
+      <span class="tv__screen"><span class="tv__show tv__idle on" data-i="-1"><i></i>${picture('logo', '.', 'tv__logo')}</span>${tapes.map((p, i) => `<span class="tv__show" data-i="${i}" style="${look(p)}">${p.screen ? p.screen.map((d, n) => picture(d, '.', `tv__bit tv__bit--${n + 1}`)).join('') : pic(p) ? `<img src="${pic(p)}" alt="" style="${p.tv === 'fit' ? 'object-fit:contain' : `scale:${p.kind ? 1 : p.tv || p.zoom || 1}`}">` : picture(p.drawings.at(-1), '.', 'tv__piece')}</span>`).join('')}<span class="tv__snow"></span></span>
       <span class="tv__knobs"><i></i><i></i><u></u></span>
-      <span class="tv__slot">${tapes.map((p, i) => `<b class="${on(i).trim()}" data-i="${i}">${esc(p.title)}</b>`).join('')}</span>
+      <span class="tv__slot">${tapes.map((p, i) => `<b data-i="${i}">${esc(p.title)}</b>`).join('')}</span>
     </a>
   </div>
   <div class="store__side enter">
     ${name}
-    <div class="store__shows">${tapes.map((p, i) => `<div class="store__show${on(i)}" data-i="${i}" style="${look(p)}"><h2>${esc(p.title)}</h2><p>${esc(p.text)}</p><a class="pill" href="${link(p, '.')}">${p.video ? 'Watch it' : 'See it'}</a></div>`).join('')}</div>
+    <div class="store__shows"><p class="store__show store__hint on" data-i="-1">Pick a tape</p>${tapes.map((p, i) => `<div class="store__show" data-i="${i}" style="${look(p)}"><h2>${esc(p.title)}</h2><p>${esc(p.text)}</p></div>`).join('')}</div>
   </div>
-  <div class="shelf">${tapes.map((p, i) => `<a class="tape${on(i)}" data-i="${i}" href="${link(p, '.')}" style="${look(p)};--i:${i}"><span class="tape__label">${esc(p.title)}</span><span class="tape__mark emoji" aria-hidden="true">${[...p.emoji].at(-1)}</span></a>`).join('')}</div>
+  <div class="shelf">${tapes.map((p, i) => `<a class="tape" data-i="${i}" href="${link(p, '.')}" style="${look(p)};--i:${i}"><span class="tape__label">${esc(p.title)}</span></a>`).join('')}</div>
 </section>
 ${doors}`; },
 

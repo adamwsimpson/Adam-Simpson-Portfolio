@@ -118,7 +118,20 @@
             "nr-logo"
           ]
         }
-      ]
+      ],
+      "tape": {
+        "title": "Art & Design",
+        "screen": [
+          "corner-shop",
+          "wizard",
+          "shot-in-the-dark"
+        ],
+        "drawings": [
+          "skeleton",
+          "wolf",
+          "star"
+        ]
+      }
     }
   ],
   "drawings": {
@@ -766,7 +779,7 @@
     }
   },
   "textIsSample": "Project and section descriptions are placeholder copy written from stills and artwork. Nathan should check or replace them.",
-  "home": "store",
+  "home": "quiet",
   "wall": [
     {
       "slug": "batido-de-fresa",
@@ -918,7 +931,7 @@
     "bazoingos-bazingies",
     "trip",
     "photos",
-    "shot-in-the-dark"
+    "art"
   ],
   "social": [
     {
