@@ -34,9 +34,9 @@ main:focus { outline: 0; }
 /* ---------- frame ---------- */
 @keyframes buzz { 50% { transform: translateX(2px) rotate(3deg); } 100% { transform: translateX(-2px) rotate(-3deg); } }
 
-.shell { position: relative; z-index: 10; margin-left: var(--film); padding: 0 var(--gutter); min-height: 100vh; display: flex; flex-direction: column; }
+.shell { position: relative; z-index: 10; margin-left: var(--film); padding: 0 var(--gutter); min-height: 100vh; display: flex; flex-direction: column; overflow-x: clip; }
 main { flex: 1; }
-.top { display: flex; align-items: center; gap: 22px; padding-top: 34px; }
+.top { position: relative; z-index: 9; display: flex; align-items: center; gap: 22px; padding-top: 34px; }
 .top__nav { display: flex; gap: 6px; margin-left: 14px; }
 .pill, .chips > * {
   display: inline-flex; align-items: center; border: 1px solid var(--fg); border-radius: 99px;
@@ -53,16 +53,7 @@ main { flex: 1; }
 .progress { position: fixed; inset: 0 0 auto; z-index: 40; height: 7px; pointer-events: none; }
 .progress i { display: block; height: 100%; background: var(--fg); transform: scaleX(0); transform-origin: left; }
 
-/* ---------- the giant outlined line ---------- */
-.ticker { margin: clamp(54px, 8.2vw, 116px) calc(var(--gutter) * -1) clamp(38px, 6vw, 92px); overflow: hidden; user-select: none; -webkit-user-select: none; }
-.ticker__inner { display: flex; width: max-content; will-change: transform; }
-.ticker span {
-  font: clamp(76px, 12.4vw, 190px)/1.06 "Gasoek One", Impact, sans-serif; text-transform: uppercase; white-space: nowrap;
-  color: transparent; -webkit-text-stroke: 1.6px var(--fg); padding: 4px 0;
-}
-
 /* ---------- project rows ---------- */
-.works + .works { margin-top: clamp(60px, 6.4vw, 96px); }
 .label { font: 20px/1.3 Belleza, serif; margin-bottom: 9px; display: flex; align-items: center; gap: 9px; }
 .label a { text-decoration: none; }
 .label a:hover { font-style: italic; }
@@ -130,7 +121,7 @@ main { flex: 1; }
 
 /* ---------- project page ---------- */
 /* Inside pages have no moving headline, so the content starts right under the menu. */
-main > :first-child:not(.ticker) { margin-top: clamp(22px, 2.6vw, 40px); }
+main > :first-child { margin-top: clamp(22px, 2.6vw, 40px); }
 .case--film { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
 .case--film .case__intro { order: -1; }
 .case--film .case__art { min-height: 210px; }
@@ -217,6 +208,14 @@ main > :first-child:not(.ticker) { margin-top: clamp(22px, 2.6vw, 40px); }
 .hello { font: clamp(28px, 3.4vw, 48px)/1.15 Belleza, serif; }
 .hello a { text-decoration: underline wavy 2px var(--pop); text-underline-offset: .16em; }
 
+.part { margin-top: clamp(30px, 3.4vw, 52px); font-size: 26px; }
+.part + .reel { margin-top: clamp(20px, 2vw, 30px); }
+.reel--small { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(44px, 4.6vw, 70px) clamp(24px, 3vw, 46px); align-items: start; }
+.reel--small .reel__item:nth-child(n) { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.reel--small .reel__item:nth-child(n) .reel__screen { order: 0; }
+.reel--small .reel__drawing { width: calc(var(--w) * .42); }
+.reel--small .reel__item:nth-child(n) .reel__drawing { top: -42px; left: auto; right: -14px; rotate: 8deg; }
+
 /* ---------- about ---------- */
 .about h1 { font: clamp(29px, 4vw, 57px)/1.2 Belleza, serif; max-width: 25em; }
 .about h1 u { color: var(--pop); text-decoration: underline wavy 2px; text-underline-offset: .16em; }
@@ -238,11 +237,9 @@ main > :first-child:not(.ticker) { margin-top: clamp(22px, 2.6vw, 40px); }
 
 /* ---------- page change ---------- */
 .burst { position: fixed; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
-.js .enter, .js .row, .js .ticker, .js .top { transition-property: opacity, transform, border-color, color; }
-.js .wait .ticker { opacity: 0; transform: translateY(-50px); }
+.js .enter, .js .row, .js .top { transition-property: opacity, transform, border-color, color; }
 .js .wait .enter { opacity: 0; transform: translateY(24px); }
 .js .wait .row { opacity: 0; transform: translateY(30px); }
-.js .arrive .ticker { transition: opacity .5s cubic-bezier(.19, 1, .22, 1) .1s, transform .7s cubic-bezier(.19, 1, .22, 1) .1s; }
 .js .arrive .enter { transition: opacity .5s .15s, transform .6s cubic-bezier(.19, 1, .22, 1) .15s; }
 .js .arrive .row { transition: opacity .3s calc(var(--i) * 70ms + .1s), transform .45s cubic-bezier(.19, 1, .22, 1) calc(var(--i) * 70ms + .1s); }
 .js .leave { opacity: 0; transition: opacity .28s; pointer-events: none; }
@@ -295,6 +292,7 @@ main > :first-child:not(.ticker) { margin-top: clamp(22px, 2.6vw, 40px); }
   .photos { grid-template-columns: minmax(0, 1fr); }
   .case--film .case__art { display: none; }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reel--small { grid-template-columns: minmax(0, 1fr); }
   .pieces { grid-template-columns: minmax(0, 1fr); }
   .design, .design:nth-child(2) { grid-column: 1 / -1; }
   .design__art { min-height: 150px; }
@@ -315,6 +313,6 @@ main > :first-child:not(.ticker) { margin-top: clamp(22px, 2.6vw, 40px); }
   *, ::before, ::after { animation: none !important; transition-duration: .01s !important; transition-delay: 0s !important; }
 }
 @media print {
-  .film, .top, .ticker, .burst, .cursor, .progress, .next, .intro-screen { display: none !important; }
+  .film, .top, .burst, .cursor, .progress, .next, .intro-screen { display: none !important; }
   .shell { margin: 0; }
 }

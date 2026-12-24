@@ -12,31 +12,10 @@
   const cursor = $('.cursor');
   const bar = $('.progress i');
   const burst = $('.burst');
-  const pointer = { x: innerWidth / 2, y: innerHeight / 2, speed: 0, at: 0 };
+  const pointer = { x: innerWidth / 2, y: innerHeight / 2, at: 0 };
 
   // The frame stays put while pages swap, so its links must not depend on the current folder.
   $$('.film a, .top a, .foot a').forEach(a => { if (!a.getAttribute('href').startsWith('#')) a.href = a.href; });
-
-  /* ---------- giant line: follows the mouse, leans with its speed ---------- */
-  const ticker = { el: null, width: 1, drift: 0, x: 0, skew: 0 };
-  function setTicker() {
-    const inner = $('.ticker__inner', page);
-    ticker.el = inner;
-    if (!inner) return;
-    const first = inner.firstElementChild;
-    inner.replaceChildren(first);
-    ticker.width = first.getBoundingClientRect().width || 1;
-    const copies = Math.ceil(innerWidth / ticker.width) + 1;
-    for (let i = 0; i < copies; i++) inner.append(first.cloneNode(true));
-  }
-  function moveTicker(dt) {
-    if (!ticker.el || calm.matches) return;
-    ticker.drift += dt * 0.028;
-    ticker.x = lerp(ticker.x, mouse.matches && pointer.at ? pointer.x * 0.9 : 0, 0.06);
-    if (performance.now() - pointer.at > 90) pointer.speed = 0;
-    ticker.skew = lerp(ticker.skew, clamp(pointer.speed * 9, -28, 28), 0.075);
-    ticker.el.style.transform = `translateX(${-((ticker.drift + ticker.x) % ticker.width)}px) skewX(${ticker.skew.toFixed(2)}deg)`;
-  }
 
   /* ---------- film strip: rolls with the page, one frame per project ---------- */
   const reel = $('.film__roll'), narrow = matchMedia('(max-width: 767px)');
@@ -50,12 +29,47 @@
     reel.style.transform = `translate${narrow.matches ? 'X' : 'Y'}(${d}px)`;
   }
 
+  /* ---------- home page, the wall: pictures drift a little with the mouse ---------- */
+  let wall;
+  const drift = { x: 0, y: 0 };
+  function sway() {
+    if (!wall || calm.matches || !mouse.matches || !pointer.at) return;
+    const x = pointer.x / innerWidth - 0.5, y = pointer.y / innerHeight - 0.5;
+    if (Math.abs(x - drift.x) + Math.abs(y - drift.y) < 0.002) return;
+    drift.x = lerp(drift.x, x, 0.07); drift.y = lerp(drift.y, y, 0.07);
+    wall.style.setProperty('--px', drift.x.toFixed(4)); wall.style.setProperty('--py', drift.y.toFixed(4));
+  }
+
+  /* ---------- home page, the store: pointing at a tape changes the channel; left alone, the TV flips by itself ---------- */
+  let surf;
+  function openStore() {
+    clearInterval(surf);
+    const store = $('.store', page);
+    if (!store) return;
+    const tapes = $$('.tape', store), set = $('.tv__set', store), snow = $('.tv__snow', store);
+    let at = 0, held = false;
+    const tune = i => {
+      if (i === at) return;
+      at = i;
+      for (const key of ['bg', 'fg', 'light', 'pop']) store.style.setProperty(`--row-${key}`, tapes[i].style.getPropertyValue(`--row-${key}`));
+      $$('[data-i]', store).forEach(el => el.classList.toggle('on', +el.dataset.i === i));
+      set.href = tapes[i].href;
+      if (!calm.matches) snow.animate([{ opacity: 1 }, { opacity: 0.85, offset: 0.5 }, { opacity: 0 }], { duration: 300 });
+    };
+    tapes.forEach((tape, i) => {
+      tape.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { held = true; tune(i); } });
+      tape.addEventListener('focus', () => { held = true; tune(i); });
+    });
+    store.addEventListener('pointerenter', () => { held = true; });
+    store.addEventListener('pointerleave', () => { held = false; });
+    if (!calm.matches) surf = setInterval(() => { if (!held && !document.hidden) tune((at + 1) % tapes.length); }, 3600);
+  }
+
   /* ---------- cursor ring, shrinks to a dot on anything clickable ---------- */
   const ring = { x: pointer.x, y: pointer.y };
   addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return;
-    const now = performance.now(), gap = Math.max(now - pointer.at, 8);
-    if (gap < 200) pointer.speed = lerp(pointer.speed, (e.clientX - pointer.x) / gap, 0.4);
+    const now = performance.now();
     if (!root.classList.contains('has-cursor') && mouse.matches) {
       ring.x = e.clientX; ring.y = e.clientY;
       root.classList.add('has-cursor');
@@ -65,7 +79,7 @@
   }, { passive: true });
   function paintCursor(target) {
     const hit = target.closest?.('a, button');
-    const row = target.closest?.('.row, .chips--big a, .film__cell, .top .pill');
+    const row = target.closest?.('.row, .chips--big a, .film__cell, .top .pill, .print, .tape, .door, .tv__set, .store__show');
     cursor.classList.toggle('dot', !!hit);
     if (row) cursor.style.setProperty('--cur', getComputedStyle(row).getPropertyValue('--row-fg'));
     else cursor.style.removeProperty('--cur');
@@ -124,7 +138,7 @@
     const dt = Math.min(now - last, 50); last = now;
     ring.x = lerp(ring.x, pointer.x, 0.24); ring.y = lerp(ring.y, pointer.y, 0.24);
     cursor.style.transform = `translate(${ring.x.toFixed(1)}px, ${ring.y.toFixed(1)}px)`;
-    moveTicker(dt); rollFilm(dt); pullMagnets(); glide();
+    sway(); rollFilm(dt); pullMagnets(); glide();
     requestAnimationFrame(frame);
   })(last);
 
@@ -188,7 +202,8 @@
   function dress() {
     addPlayers();
     light(page.dataset.nav);
-    setTicker();
+    wall = $('.wall', page);
+    openStore();
   }
 
   async function arrive(delay = 0) {
@@ -297,7 +312,6 @@
   /* ---------- start ---------- */
   dress();
   arrive(root.classList.contains('intro') ? 1700 : 0);
-  document.fonts?.ready.then(setTicker);
   let sizing;
-  addEventListener('resize', () => { clearTimeout(sizing); sizing = setTimeout(() => { setTicker(); measureFilm(); }, 150); });
+  addEventListener('resize', () => { clearTimeout(sizing); sizing = setTimeout(() => { measureFilm(); }, 150); });
 })();

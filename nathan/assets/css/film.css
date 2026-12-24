@@ -1,4 +1,4 @@
-/* Version 3: film strip, bigger logo, cinema ticket and an end card. */
+/* Film strip, header and end card. */
 
 /* ---------- film strip ----------
    Four sprocket holes per frame, like real 35mm. They are cut out with a mask, so the page color shows through. */
@@ -29,19 +29,6 @@
 .top .pill:focus-visible { background: var(--row-bg); color: var(--row-fg); border-color: var(--row-fg); }
 .top__logo { flex: none; text-decoration: none; }
 .top__logo .magnet__in { display: block; }
-.works__top { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
-.ticket {
-  margin: 0 0 14px; display: flex; align-items: center; min-height: 56px; background: var(--light); color: var(--fg); text-decoration: none; white-space: nowrap; rotate: 2deg;
-  -webkit-mask: radial-gradient(circle 8px at 0 50%, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 8px at 100% 50%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat;
-  mask: radial-gradient(circle 8px at 0 50%, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 8px at 100% 50%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat;
-  transition: rotate .3s var(--spring), scale .3s var(--spring);
-}
-.day .ticket { background: #f6df33; }
-.night .ticket { background: var(--pop); color: #0b0b0b; }
-.ticket:hover { rotate: -2deg; scale: 1.05; }
-.ticket__stub { font: italic 17px/1 Belleza, serif; padding: 20px 14px 20px 22px; border-right: 2px dashed currentColor; }
-.ticket__name { font: 22px/1 Belleza, serif; padding: 0 26px 0 14px; }
-
 /* ---------- end card ---------- */
 .foot { --card: var(--fg); --on: #fff; --shade: var(--pop); position: relative; margin: clamp(250px, 26vw, 390px) calc(var(--gutter) * -1) 0; padding: clamp(34px, 4.6vw, 70px) var(--gutter) 30px; color: var(--on); isolation: isolate; }
 .night .foot { --card: #f2b51d; --on: #0b0b0b; --shade: #0b0b0b; }
@@ -54,9 +41,8 @@
   font: clamp(70px, 10vw, 156px)/1.02 "Bagel Fat One", "Arial Rounded MT Bold", sans-serif; color: #fff; -webkit-text-stroke: clamp(5px, .6vw, 9px) var(--ink); paint-order: stroke fill;
   text-shadow: -2px 1px 0 var(--shade), -4px 2px 0 var(--shade), -6px 3px 0 var(--shade), -8px 4px 0 var(--shade), -10px 5px 0 var(--shade), -12px 7px 0 var(--shade); padding-left: 10px;
 }
-/* the Contact page already says it */
-.shell:has(#page[data-nav="contact"]) :is(.foot__lead, .foot__row) { display: none; }
 .foot__row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 18px; }
+.foot__soon { font: clamp(24px, 2.6vw, 36px)/1.2 Belleza, serif; }
 .foot__mail { font: clamp(28px, 3.4vw, 48px)/1.15 Belleza, serif; text-decoration: underline wavy 2px var(--shade); text-underline-offset: .16em; transition: transform .3s var(--spring); transform-origin: left; }
 .foot__mail:hover { transform: skewX(-10deg); }
 .side__copy { position: relative; font: 19px/1.2 Belleza, serif; border: 1px solid currentColor; border-radius: 99px; padding: 10px 17px; }
@@ -67,23 +53,17 @@
 
 .top .pill { font-size: 18px; padding: 8px 14px; }
 
-@media (max-width: 1340px) {
-  .top { flex-wrap: wrap; row-gap: 16px; }
-  .top__nav { order: 5; width: 100%; margin-left: 0; flex-wrap: wrap; }
-}
 @media (max-width: 767px) {
   .film { position: relative; inset: auto; width: 100%; height: 84px; }
   .film__roll { display: flex; width: max-content; }
   .film__cell { width: 80px; height: 84px; padding: 16px 4px; -webkit-mask: var(--holes) 0 0 / 20px 84px; mask: var(--holes) 0 0 / 20px 84px; }
   .film__cell span { height: 52px; }
-  .top { padding-top: 18px; gap: 12px 16px; }
-  .top .logo { width: 84px; }
-  .top__nav { gap: 5px; }
+  .top { flex-wrap: wrap; padding-top: 18px; gap: 12px; }
+  .top .logo { width: 72px; }
+  .top__nav { gap: 5px; margin-left: 0; }
   .top .pill { padding: 5px 12px; font-size: 18px; min-height: 40px; }
   .foot__rider { width: 52%; right: 14px; }
   .foot { margin-top: 270px; }
-  .works__top { flex-wrap: wrap; row-gap: 12px; }
-  .ticket { order: -1; }
   .row__emoji { word-break: break-all; }
   .foot::before { left: 0; }
 }
