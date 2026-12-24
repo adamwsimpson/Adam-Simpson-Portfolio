@@ -108,6 +108,13 @@
 @media (hover: hover) { .tape:hover { translate: 0 -34px; rotate: -2.5deg; } }
 .js .arrive .tape { animation: stock .5s cubic-bezier(.19, 1, .22, 1) calc(var(--i) * 45ms + .15s) backwards; }
 
+/* The quiet version: white tapes. The soft color arrives instantly and leaves slowly, like the project rows. */
+.store--quiet .tape { background: #fff; color: var(--ink); transition: translate .3s var(--spring), rotate .3s var(--spring), background-color .55s cubic-bezier(.4, 0, .6, 1) .1s, color .4s .1s, border-color .4s .1s; }
+.store--quiet .tape__label { border: 2px solid currentColor; }
+.store--quiet .tape:focus-visible { background: var(--row-bg); color: var(--row-fg); border-color: var(--row-fg); }
+@media (hover: hover) { .store--quiet .tape:hover { background: var(--row-bg); color: var(--row-fg); border-color: var(--row-fg); transition-duration: .3s, .3s, 0s, 0s, 0s; transition-delay: 0s; } }
+@media (hover: none) { .store--quiet .tape { background: var(--row-bg); color: var(--row-fg); border-color: var(--row-fg); } }
+
 /* ---------- three big ways in ---------- */
 .doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: clamp(70px, 8vw, 130px) 0 0; }
 .door { position: relative; display: grid; place-items: center; padding: clamp(20px, 3vw, 46px) 0; text-decoration: none; }

@@ -1,5 +1,6 @@
 // Turns site.json into the finished pages. Run: node build.mjs
-// The home page has two designs, "wall" and "store". Pick one with "home" in site.json, or try one with: node build.mjs store
+// The home page has three designs: "wall", "store", and "quiet" (the store with white tapes that color in on hover).
+// Pick one with "home" in site.json, or try one with: node build.mjs quiet
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
 const here = new URL('./', import.meta.url);
@@ -164,6 +165,8 @@ ${doors}`,
   <div class="shelf">${tapes.map((p, i) => `<a class="tape${on(i)}" data-i="${i}" href="${link(p, '.')}" style="${look(p)};--i:${i}"><span class="tape__label">${esc(p.title)}</span><span class="tape__mark emoji" aria-hidden="true">${[...p.emoji].at(-1)}</span></a>`).join('')}</div>
 </section>
 ${doors}`; },
+
+  quiet: () => homes.store().replace('class="store"', 'class="store store--quiet"'),
 };
 page({ file: 'index.html', root: '.', colors: site.colors, description: `${site.name}. ${roles}.`, body: homes[process.argv[2] || site.home]() });
 
