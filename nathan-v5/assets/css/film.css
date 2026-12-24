@@ -1,0 +1,71 @@
+/* Film strip, header and end card. */
+
+/* ---------- film strip ----------
+   Four sprocket holes per frame, like real 35mm. They are cut out with a mask, so the page color shows through. */
+.film { position: fixed; inset: 0 auto 0 0; z-index: 20; width: var(--film); overflow: hidden; }
+.film__roll { will-change: transform; }
+.film__cell {
+  display: block; height: 80px; padding: 4px 21px; background: var(--fg); text-decoration: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='20'%3E%3Cpath fill-rule='evenodd' d='M0 0H104V20H0zM8 4.5h5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM91 4.5h5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z'/%3E%3C/svg%3E") 0 0 / 104px 20px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='20'%3E%3Cpath fill-rule='evenodd' d='M0 0H104V20H0zM8 4.5h5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM91 4.5h5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z'/%3E%3C/svg%3E") 0 0 / 104px 20px;
+}
+.film__cell span { display: grid; place-items: center; height: 72px; border-radius: 5px; overflow: hidden; background: var(--row-bg); }
+.film__cell img { width: 92%; height: 88%; object-fit: contain; transition: scale .25s var(--spring); }
+/* the wizard is a wide drawing, so let him fill the frame */
+.film__cell img[src*="wizard"] { width: 118%; max-width: none; }
+.film__cell img { height: 94%; }
+.film__cell .film__still { width: 100%; height: 100%; object-fit: cover; }
+.film__cell:hover img { scale: 1.22; }
+/* On the black About page the film needs an edge to stand out from the background. */
+.night .film__cell { background: #2b2b2b; }
+
+/* sprocket holes for the sideways strip on phones */
+:root { --holes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='84'%3E%3Cpath fill-rule='evenodd' d='M0 0H20V84H0zM5 5h10v7H5zM5 72h10v7H5z'/%3E%3C/svg%3E"); }
+
+/* ---------- header ---------- */
+/* each menu button lights up in the color of the page it opens */
+.top .pill { transition: background-color .4s .05s, color .4s .05s, border-color .4s .05s; }
+@media (hover: hover) { .top .pill:hover { background: var(--row-bg); color: var(--row-fg); border-color: var(--row-fg); transition-duration: 0s; transition-delay: 0s; } }
+.top .pill:focus-visible { background: var(--row-bg); color: var(--row-fg); border-color: var(--row-fg); }
+.top__logo { flex: none; text-decoration: none; }
+.top__logo .magnet__in { display: block; }
+/* ---------- end card ---------- */
+.foot { --card: var(--fg); --on: #fff; --shade: var(--pop); position: relative; margin: clamp(250px, 26vw, 390px) calc(var(--gutter) * -1) 0; padding: clamp(34px, 4.6vw, 70px) var(--gutter) 30px; color: var(--on); isolation: isolate; }
+.night .foot { --card: #f2b51d; --on: #0b0b0b; --shade: #0b0b0b; }
+/* solid card, with only its top edge torn by hand */
+.foot { background: linear-gradient(var(--card), var(--card)) 0 100% / 100% calc(100% - 9px) no-repeat; }
+.foot::before { content: ""; position: absolute; inset: 0 0 auto -4px; height: 26px; z-index: -1; background: var(--card); filter: url(#torn); }
+/* the wolf rides along the top edge of the card */
+.foot__rider { position: absolute; right: calc(var(--gutter) + 10px); top: 14px; width: min(28%, 300px); height: auto; translate: 0 -100%; }
+.foot__lead {
+  font: clamp(70px, 10vw, 156px)/1.02 "Bagel Fat One", "Arial Rounded MT Bold", sans-serif; color: #fff; -webkit-text-stroke: clamp(5px, .6vw, 9px) var(--ink); paint-order: stroke fill;
+  text-shadow: -2px 1px 0 var(--shade), -4px 2px 0 var(--shade), -6px 3px 0 var(--shade), -8px 4px 0 var(--shade), -10px 5px 0 var(--shade), -12px 7px 0 var(--shade); padding-left: 10px;
+}
+.foot__row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 18px; }
+.foot__soon { font: clamp(24px, 2.6vw, 36px)/1.2 Belleza, serif; }
+.foot__mail { font: clamp(28px, 3.4vw, 48px)/1.15 Belleza, serif; text-decoration: underline wavy 2px var(--shade); text-underline-offset: .16em; transition: transform .3s var(--spring); transform-origin: left; }
+.foot__mail:hover { transform: skewX(-10deg); }
+.side__copy { position: relative; font: 19px/1.2 Belleza, serif; border: 1px solid currentColor; border-radius: 99px; padding: 10px 17px; }
+.side__tip { position: absolute; left: calc(100% + 10px); top: 50%; translate: 0 -50%; white-space: nowrap; opacity: 0; transform: translateX(-10px); transition: .25s var(--spring); pointer-events: none; }
+.side__tip.on { opacity: 1; transform: none; }
+.foot__links { display: flex; flex-wrap: wrap; gap: 4px 22px; list-style: none; padding: 0; margin-top: clamp(26px, 3.4vw, 52px); }
+.foot__end { font-size: 16px; margin-top: 12px; }
+
+.top .pill { font-size: 18px; padding: 8px 14px; }
+
+@media (max-width: 767px) {
+  .film { position: relative; inset: auto; width: 100%; height: 84px; }
+  .film__roll { display: flex; width: max-content; }
+  .film__cell { width: 80px; height: 84px; padding: 16px 4px; -webkit-mask: var(--holes) 0 0 / 20px 84px; mask: var(--holes) 0 0 / 20px 84px; }
+  .film__cell span { height: 52px; }
+  .top { flex-wrap: wrap; padding-top: 18px; gap: 12px; }
+  .top .logo { width: 72px; }
+  .top__nav { gap: 5px; margin-left: 0; }
+  .top .pill { padding: 5px 12px; font-size: 18px; min-height: 40px; }
+  .foot__rider { width: 52%; right: 14px; }
+  .foot { margin-top: 270px; }
+  .row__emoji { word-break: break-all; }
+  .foot::before { left: 0; }
+}
+@media (max-width: 767px), (hover: none) { .side__tip { left: 0; top: calc(100% + 8px); translate: 0; } }
+@media print { .film, .foot__rider { display: none; } }

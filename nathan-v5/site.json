@@ -1,0 +1,923 @@
+{
+  "name": "Nathan Rosenstein",
+  "roles": [
+    "Director",
+    "Cinematographer",
+    "Editor"
+  ],
+  "email": "",
+  "colors": {
+    "bg": "#FFFFFF",
+    "fg": "#0B0B0B",
+    "light": "#EDEDED",
+    "pop": "#F2B51D"
+  },
+  "about": {
+    "bg": "#0B0B0B",
+    "fg": "#FFFFFF",
+    "light": "#333333",
+    "pop": "#F2B51D"
+  },
+  "groups": [
+    {
+      "id": "film",
+      "title": "Film",
+      "file": "film.html",
+      "emoji": "🎬✨",
+      "text": "Music videos, short films, a documentary and a few tiny experiments.",
+      "bg": "#FFF8CC",
+      "fg": "#7D5C00",
+      "light": "#FFEE94",
+      "pop": "#FFCB05",
+      "drawings": [
+        "juice",
+        "wolf",
+        "star"
+      ],
+      "parts": [
+        {
+          "title": "Music Videos",
+          "items": [
+            "batido-de-fresa",
+            "legit",
+            "start-a-wave"
+          ]
+        },
+        {
+          "title": "Short Films + Documentary",
+          "items": [
+            "chessmate",
+            "wall-street-as-usual",
+            "luca",
+            "bazoingos-bazingies"
+          ]
+        },
+        {
+          "title": "Tiny Ones",
+          "small": true,
+          "items": [
+            "trip",
+            "hybrid",
+            "gesture",
+            "van-leeuwen-spec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "photos",
+      "title": "Photos",
+      "file": "photos.html",
+      "bg": "#DDF8FA",
+      "fg": "#006A72",
+      "light": "#B3EEF2",
+      "pop": "#1FC4CE",
+      "drawings": [
+        "president",
+        "skeleton",
+        "wolf"
+      ],
+      "parts": [
+        {
+          "items": [
+            "photos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "art",
+      "title": "Art",
+      "file": "art.html",
+      "emoji": "🎨✏",
+      "text": "Drawings in marker and ink, plus logos, lettering and stickers.",
+      "bg": "#FFE6F8",
+      "fg": "#AD1787",
+      "light": "#FFC9EF",
+      "pop": "#FF66CC",
+      "drawings": [
+        "skeleton",
+        "wizard",
+        "star"
+      ],
+      "parts": [
+        {
+          "title": "Drawings",
+          "items": [
+            "drawings"
+          ]
+        },
+        {
+          "title": "Graphic Design",
+          "items": [
+            "shot-in-the-dark",
+            "long-blue",
+            "corner-shop",
+            "t-with-dots",
+            "nmr-logo",
+            "nr-logo"
+          ]
+        }
+      ]
+    }
+  ],
+  "drawings": {
+    "wizard": {
+      "file": "wizard.webp",
+      "size": [
+        1020,
+        675
+      ],
+      "width": 390,
+      "color": true,
+      "alt": "Marker drawing of a shouting wizard in a blue starry robe, casting lightning from one hand"
+    },
+    "juice": {
+      "file": "juice.webp",
+      "size": [
+        482,
+        813
+      ],
+      "width": 150,
+      "color": true,
+      "alt": "Marker drawing of a Hi-C Ecto Cooler juice box"
+    },
+    "star": {
+      "file": "star.webp",
+      "size": [
+        771,
+        876
+      ],
+      "width": 236,
+      "color": false,
+      "alt": "Ink drawing of a man in a wide stance with a star bursting off his tongue"
+    },
+    "president": {
+      "file": "president.webp",
+      "size": [
+        746,
+        876
+      ],
+      "width": 236,
+      "color": false,
+      "alt": "Ink drawing of a grinning man in a suit behind a nameplate that reads President Booger-Puss"
+    },
+    "skeleton": {
+      "file": "skeleton.webp",
+      "size": [
+        727,
+        876
+      ],
+      "width": 222,
+      "color": true,
+      "alt": "Colored drawing of a white-haired skeleton in red robes playing the violin"
+    },
+    "wolf": {
+      "file": "wolf.webp",
+      "size": [
+        846,
+        876
+      ],
+      "width": 268,
+      "color": true,
+      "alt": "Marker drawing of a wild-eyed wolf in a green helmet riding a flaming chopper"
+    },
+    "logo": {
+      "file": "nr-logo.webp",
+      "size": [
+        755,
+        676
+      ],
+      "width": 236,
+      "color": false,
+      "alt": "Hand-drawn 3D letters N and R standing on a round base"
+    },
+    "shot-in-the-dark": {
+      "file": "shot-in-the-dark.webp",
+      "size": [
+        909,
+        625
+      ],
+      "width": 270,
+      "color": false,
+      "alt": "Shot in the Dark logo: dark slab letters on a grainy tan shape folded like paper"
+    },
+    "shot-in-the-dark-sketch": {
+      "file": "shot-in-the-dark-sketch.webp",
+      "size": [
+        1353,
+        832
+      ],
+      "width": 270,
+      "color": false,
+      "alt": "Ink sketch of the Shot in the Dark logo, hand lettering inside a slanted sign"
+    },
+    "long-blue": {
+      "file": "long-blue.webp",
+      "size": [
+        657,
+        681
+      ],
+      "width": 230,
+      "color": false,
+      "alt": "Old television playing a blue Long Blue logo over a neon grid, with a Long Blue Productions tape in the slot"
+    },
+    "corner-shop": {
+      "file": "corner-shop.webp",
+      "size": [
+        1161,
+        1040
+      ],
+      "width": 240,
+      "color": false,
+      "alt": "Red sticker reading As Seen at Corner Shop in chunky white letters"
+    },
+    "t-dots": {
+      "file": "t-dots.webp",
+      "size": [
+        1131,
+        858
+      ],
+      "width": 250,
+      "color": false,
+      "alt": "A heavy black letter T with a curved trail of black dots"
+    },
+    "nmr-logo": {
+      "file": "nmr-logo.webp",
+      "size": [
+        846,
+        324
+      ],
+      "width": 290,
+      "color": false,
+      "alt": "The letters NMR in heavy black slabs, with a white movie camera inside the R"
+    }
+  },
+  "portrait": {
+    "file": "nathan.webp",
+    "size": [
+      1100,
+      1294
+    ],
+    "alt": "Nathan smiling in glasses and a dark T-shirt on an orange paper background, with a torn yellow label hand-lettered NATHAN"
+  },
+  "projects": {
+    "batido-de-fresa": {
+      "slug": "batido-de-fresa",
+      "title": "Batido de Fresa",
+      "emoji": "🎬🍓",
+      "tags": [
+        "Music Video"
+      ],
+      "video": "https://www.youtube.com/watch?v=votqYw0ZHYU",
+      "text": "Music video for Pelayo AF. A bright pink daydream made of strawberries, whipped cream and a lot of eye contact.",
+      "bg": "#FFE8EF",
+      "fg": "#C2174B",
+      "light": "#FFCCDB",
+      "pop": "#FF5C8A",
+      "drawings": [
+        "juice",
+        "wizard",
+        "skeleton"
+      ],
+      "poster": "batido-de-fresa.webp",
+      "zoom": 1,
+      "tv": "fit"
+    },
+    "van-leeuwen-spec": {
+      "slug": "van-leeuwen-spec",
+      "title": "Van Leeuwen Spec",
+      "emoji": "🎬🍦",
+      "tags": [
+        "Spec"
+      ],
+      "video": "",
+      "text": "A spec commercial for Van Leeuwen ice cream, made for the love of the pint.",
+      "bg": "#FFF8CC",
+      "fg": "#7D5C00",
+      "light": "#FFEE94",
+      "pop": "#FFCB05",
+      "drawings": [
+        "star",
+        "wizard",
+        "juice"
+      ]
+    },
+    "bazoingos-bazingies": {
+      "slug": "bazoingos-bazingies",
+      "title": "Bazoingo’s Bazingies",
+      "emoji": "🎥✨",
+      "tags": [
+        "Short Film",
+        "Cinematography"
+      ],
+      "video": "",
+      "text": "Swim goggles, a paper bag and the fuzzy look of a tape that has been watched too many times. A strange little film that is better seen than explained.",
+      "bg": "#FFEEDD",
+      "fg": "#AF4400",
+      "light": "#FFD8B5",
+      "pop": "#FF8A33",
+      "drawings": [
+        "star",
+        "president",
+        "wolf"
+      ],
+      "frame": {
+        "file": "bazoingo-still.webp",
+        "alt": "Frame from the film: a face in yellow swim goggles looking down into a paper bag"
+      },
+      "zoom": 1.36
+    },
+    "chessmate": {
+      "slug": "chessmate",
+      "title": "Chessmate",
+      "emoji": "🎥♟",
+      "tags": [
+        "Short Film",
+        "Cinematography"
+      ],
+      "video": "https://vimeo.com/698728683",
+      "text": "A short film in black and white. A park, a chess board and a player lost in thought over the next move.",
+      "bg": "#DFFAEF",
+      "fg": "#00704F",
+      "light": "#B8F1DB",
+      "pop": "#1FCF98",
+      "drawings": [
+        "juice",
+        "skeleton",
+        "star"
+      ],
+      "poster": "chessmate.webp",
+      "zoom": 1.04
+    },
+    "luca": {
+      "slug": "luca",
+      "title": "Luca",
+      "emoji": "🎥🎞",
+      "tags": [
+        "Documentary",
+        "Cinematography"
+      ],
+      "video": "https://vimeo.com/487616546",
+      "text": "A five minute documentary about Luca, told through warm light, wine racks and the glass front of a restaurant called Nonna.",
+      "bg": "#F3E8FF",
+      "fg": "#7424CF",
+      "light": "#E3CDFF",
+      "pop": "#A866FF",
+      "drawings": [
+        "skeleton",
+        "wolf",
+        "president"
+      ],
+      "poster": "luca.webp",
+      "zoom": 1
+    },
+    "start-a-wave": {
+      "slug": "start-a-wave",
+      "title": "Start A Wave",
+      "emoji": "🎥🌊",
+      "tags": [
+        "Music Video",
+        "Cinematography"
+      ],
+      "video": "https://www.youtube.com/watch?v=LyZwQvCIRKg",
+      "text": "Music video for CoolestMell ft. Musa400b. A walk down the cold aisle of a supermarket turns into a performance, with glass doors and bright lights on both sides.",
+      "bg": "#E4F1FF",
+      "fg": "#0A58C2",
+      "light": "#C9E2FF",
+      "pop": "#3D9BFF",
+      "drawings": [
+        "wolf",
+        "wizard",
+        "juice"
+      ],
+      "poster": "start-a-wave.webp",
+      "zoom": 1.28
+    },
+    "legit": {
+      "slug": "legit",
+      "title": "Legit",
+      "emoji": "🎥💯",
+      "tags": [
+        "Music Video",
+        "Cinematography"
+      ],
+      "video": "https://www.youtube.com/watch?v=ZdsmKiMBN3I",
+      "text": "Music video for CoolestMell. One night, one crew and one corner store, filmed between the snacks and the drinks under buzzing shop lights.",
+      "bg": "#EBFAD9",
+      "fg": "#386E00",
+      "light": "#D3F2AF",
+      "pop": "#7CCB2F",
+      "drawings": [
+        "juice",
+        "star",
+        "skeleton"
+      ],
+      "poster": "legit.webp",
+      "zoom": 1.36
+    },
+    "photos": {
+      "slug": "photos",
+      "title": "Photos",
+      "emoji": "📷🎞",
+      "tags": [
+        "Photography"
+      ],
+      "kind": "photos",
+      "text": "New York on 35mm, ice cream still lifes and pictures from behind the scenes.",
+      "bg": "#DDF8FA",
+      "fg": "#006A72",
+      "light": "#B3EEF2",
+      "pop": "#1FC4CE",
+      "drawings": [
+        "president",
+        "skeleton",
+        "wolf"
+      ],
+      "photos": [
+        {
+          "file": "valet.webp",
+          "title": "Valet (2026)",
+          "note": "35mm",
+          "alt": "A red Jaguar convertible parked under trees beside a red awning, city towers behind",
+          "size": [
+            796,
+            576
+          ]
+        },
+        {
+          "file": "east-river.webp",
+          "title": "East River (2026)",
+          "note": "35mm",
+          "alt": "People in silhouette on a riverbank at sunset, facing the Manhattan skyline",
+          "size": [
+            795,
+            568
+          ]
+        },
+        {
+          "file": "not-invited.webp",
+          "title": "Not Invited (2023)",
+          "note": "35mm",
+          "alt": "A man on a bench with his phone, looking toward a birthday picnic under a hazy sun",
+          "size": [
+            780,
+            520
+          ]
+        },
+        {
+          "file": "self-portrait.webp",
+          "title": "Self Portrait (July 7, 2023)",
+          "note": "35mm",
+          "alt": "Nathan on a brown sofa in a plaid shirt, a wall of small prints behind him",
+          "size": [
+            780,
+            517
+          ]
+        },
+        {
+          "file": "michelin-on-marcy.webp",
+          "title": "Michelin on Marcy (2023)",
+          "note": "35mm",
+          "alt": "A cyclist crossing Marcy Avenue with a tire balanced on their head",
+          "size": [
+            797,
+            572
+          ]
+        },
+        {
+          "file": "birdie-bye-bye.webp",
+          "title": "Birdie Bye Bye (2023)",
+          "note": "35mm",
+          "alt": "A solar panel on a pole against pink clouds, with one bird flying off",
+          "size": [
+            796,
+            573
+          ]
+        },
+        {
+          "file": "van-leeuwen-1.webp",
+          "title": "Van Leeuwen Still Life",
+          "note": "",
+          "alt": "A green Van Leeuwen ice cream tub and dried flowers on top of an old video player",
+          "size": [
+            736,
+            471
+          ]
+        },
+        {
+          "file": "van-leeuwen-2.webp",
+          "title": "Van Leeuwen Still Life",
+          "note": "",
+          "alt": "A red Van Leeuwen ice cream tub on a woven blanket with a skateboard behind it",
+          "size": [
+            735,
+            490
+          ]
+        },
+        {
+          "file": "fatale-1.webp",
+          "title": "BTS photos for the short *Fatale* (2020)",
+          "note": "",
+          "alt": "An actor in warm lamplight beside a dressing table mirror",
+          "size": [
+            796,
+            598
+          ]
+        },
+        {
+          "file": "fatale-2.webp",
+          "title": "BTS photos for the short *Fatale* (2020)",
+          "note": "",
+          "alt": "The same actor in profile with a cigarette, lit blue from the window",
+          "size": [
+            796,
+            596
+          ]
+        }
+      ],
+      "file": "photos.html"
+    },
+    "drawings": {
+      "slug": "drawings",
+      "title": "Drawings",
+      "emoji": "🎨✏",
+      "tags": [
+        "Art"
+      ],
+      "kind": "drawings",
+      "drawings": [
+        "skeleton",
+        "wizard",
+        "wolf"
+      ],
+      "text": "Wizards, wolves and one alarming president, all drawn by hand in marker and ink.",
+      "gallery": [
+        "juice",
+        "wizard",
+        "star",
+        "wolf",
+        "president",
+        "skeleton"
+      ],
+      "bg": "#FFE6F8",
+      "fg": "#AD1787",
+      "light": "#FFC9EF",
+      "pop": "#FF66CC",
+      "file": "art.html"
+    },
+    "nr-logo": {
+      "slug": "nr-logo",
+      "title": "NR Logo",
+      "emoji": "✏✨",
+      "tags": [
+        "Graphic Design",
+        "Logo"
+      ],
+      "kind": "art",
+      "drawings": [
+        "logo"
+      ],
+      "text": "Nathan’s signature mark. Two puffy, hand-drawn letters standing on their own little stage.",
+      "bg": "#EFEFEF",
+      "fg": "#333333",
+      "light": "#DADADA",
+      "pop": "#9A9A9A"
+    },
+    "wall-street-as-usual": {
+      "slug": "wall-street-as-usual",
+      "title": "Wall Street as Usual",
+      "emoji": "🎬💼",
+      "tags": [
+        "Short Film"
+      ],
+      "video": "https://vimeo.com/698730440",
+      "text": "A two minute story about doing business. Two men in dark coats meet outside a heavy old door, the snow comes down, and a deal gets a handshake.",
+      "bg": "#E9EAFF",
+      "fg": "#3B3AD6",
+      "light": "#D0D2FF",
+      "pop": "#6A68FF",
+      "drawings": [
+        "star",
+        "wolf",
+        "president"
+      ],
+      "poster": "wall-street-as-usual.webp",
+      "zoom": 1.24,
+      "tv": 0.97
+    },
+    "trip": {
+      "slug": "trip",
+      "title": "Trip",
+      "emoji": "🎬🥤",
+      "tags": [
+        "Short"
+      ],
+      "text": "Fifty four seconds inside a kitchen cupboard, where the cups are up to something.",
+      "bg": "#E0F5FF",
+      "fg": "#00619A",
+      "light": "#BDE8FF",
+      "pop": "#1FB2FF",
+      "video": "https://vimeo.com/652605465",
+      "drawings": [
+        "juice",
+        "wolf",
+        "star"
+      ],
+      "poster": "trip.webp",
+      "zoom": 1.1
+    },
+    "hybrid": {
+      "slug": "hybrid",
+      "title": "Hybrid",
+      "emoji": "🎬🌸",
+      "tags": [
+        "Short",
+        "Collage"
+      ],
+      "text": "A twenty five second collage of old paintings, gold lettering and lotus flowers, held together with glitches.",
+      "bg": "#F9E6FF",
+      "fg": "#8F1FB0",
+      "light": "#F0C8FF",
+      "pop": "#CC66EE",
+      "video": "https://vimeo.com/637605323",
+      "drawings": [
+        "president",
+        "skeleton",
+        "juice"
+      ],
+      "poster": "hybrid.webp"
+    },
+    "gesture": {
+      "slug": "gesture",
+      "title": "Gesture",
+      "emoji": "🎬🌵",
+      "tags": [
+        "Short",
+        "Collage"
+      ],
+      "text": "Twelve seconds in a cut-out desert, with a smiling sun, paste-on clouds and one confident visitor.",
+      "bg": "#FFF1D9",
+      "fg": "#8A5200",
+      "light": "#FFDFAD",
+      "pop": "#FFB03B",
+      "video": "https://vimeo.com/612901061",
+      "drawings": [
+        "wolf",
+        "star",
+        "skeleton"
+      ],
+      "poster": "gesture.webp"
+    },
+    "shot-in-the-dark": {
+      "slug": "shot-in-the-dark",
+      "title": "Shot in the Dark",
+      "emoji": "✏🔦",
+      "tags": [
+        "Graphic Design",
+        "Logo"
+      ],
+      "text": "One logo, twice. The sketch squeezes the name into a slanted, hand-lettered sign. The finished version folds it into a grainy beam of light.",
+      "bg": "#F7EEDB",
+      "fg": "#6B4E12",
+      "light": "#EBDDB8",
+      "pop": "#D9B45F",
+      "kind": "art",
+      "drawings": [
+        "shot-in-the-dark-sketch",
+        "shot-in-the-dark"
+      ],
+      "captions": [
+        "Sketch",
+        "Finished logo"
+      ]
+    },
+    "long-blue": {
+      "slug": "long-blue",
+      "title": "Long Blue Productions",
+      "emoji": "✏📼",
+      "tags": [
+        "Graphic Design",
+        "Logo"
+      ],
+      "text": "A logo for Long Blue Productions that lives where it belongs: on an old TV, glowing over a neon grid, with a labeled tape in the slot.",
+      "bg": "#E6EAFF",
+      "fg": "#1A2FD0",
+      "light": "#CBD3FF",
+      "pop": "#4F66FF",
+      "kind": "art",
+      "drawings": [
+        "long-blue"
+      ]
+    },
+    "corner-shop": {
+      "slug": "corner-shop",
+      "title": "Corner Shop",
+      "emoji": "✏🏪",
+      "tags": [
+        "Graphic Design",
+        "Sticker"
+      ],
+      "text": "A sticker for Corner Shop. Chunky white letters on loud red, made to be spotted from across the street.",
+      "bg": "#FFE7E2",
+      "fg": "#C4210A",
+      "light": "#FFCBC1",
+      "pop": "#FF4A2E",
+      "kind": "art",
+      "drawings": [
+        "corner-shop"
+      ]
+    },
+    "t-with-dots": {
+      "slug": "t-with-dots",
+      "title": "T with Dots",
+      "emoji": "✏⚫",
+      "tags": [
+        "Graphic Design",
+        "Lettering"
+      ],
+      "text": "A single heavy letter with a trail of dots curling away from it, rough around the edges on purpose.",
+      "bg": "#F8F9CF",
+      "fg": "#5F6000",
+      "light": "#EDEF9A",
+      "pop": "#D9DC1F",
+      "kind": "art",
+      "drawings": [
+        "t-dots"
+      ]
+    },
+    "nmr-logo": {
+      "slug": "nmr-logo",
+      "title": "NMR Logo",
+      "emoji": "✏🎥",
+      "tags": [
+        "Graphic Design",
+        "Logo"
+      ],
+      "text": "Nathan’s initials in solid slab letters. Look inside the R and there is a movie camera pointing back at you.",
+      "bg": "#E2F7E6",
+      "fg": "#146B2E",
+      "light": "#C2EDCB",
+      "pop": "#3CC465",
+      "kind": "art",
+      "drawings": [
+        "nmr-logo"
+      ]
+    }
+  },
+  "textIsSample": "Project and section descriptions are placeholder copy written from stills and artwork. Nathan should check or replace them.",
+  "home": "wall",
+  "wall": [
+    {
+      "slug": "batido-de-fresa",
+      "x": 0,
+      "y": 1,
+      "w": 24,
+      "r": -5,
+      "d": -16,
+      "cast": [
+        "juice",
+        "wizard",
+        "skeleton"
+      ],
+      "wide": true
+    },
+    {
+      "slug": "photos",
+      "x": 29,
+      "y": -1,
+      "w": 19,
+      "r": 3,
+      "d": 12,
+      "cast": [
+        "star",
+        "wolf",
+        "juice"
+      ],
+      "photo": "valet.webp",
+      "title": "Valet",
+      "note": "35mm"
+    },
+    {
+      "slug": "chessmate",
+      "x": 52,
+      "y": 2,
+      "w": 22,
+      "r": -3,
+      "d": -9,
+      "cast": [
+        "juice",
+        "skeleton",
+        "star"
+      ]
+    },
+    {
+      "slug": "luca",
+      "x": 78.5,
+      "y": 0,
+      "w": 21.5,
+      "r": 5,
+      "d": 15,
+      "cast": [
+        "skeleton",
+        "wolf",
+        "president"
+      ]
+    },
+    {
+      "slug": "corner-shop",
+      "x": 0.5,
+      "y": 37,
+      "w": 15.5,
+      "r": -8,
+      "d": 20,
+      "cast": [
+        "juice",
+        "star",
+        "wolf"
+      ]
+    },
+    {
+      "slug": "long-blue",
+      "x": 84.5,
+      "y": 35,
+      "w": 14,
+      "r": 7,
+      "d": -18,
+      "cast": [
+        "wolf",
+        "president",
+        "star"
+      ]
+    },
+    {
+      "slug": "legit",
+      "x": 1.5,
+      "y": 68,
+      "w": 23,
+      "r": 4,
+      "d": -12,
+      "cast": [
+        "juice",
+        "star",
+        "skeleton"
+      ]
+    },
+    {
+      "slug": "shot-in-the-dark",
+      "x": 28.5,
+      "y": 73,
+      "w": 19,
+      "r": -6,
+      "d": 16,
+      "cast": [
+        "wizard",
+        "skeleton",
+        "juice"
+      ]
+    },
+    {
+      "slug": "wall-street-as-usual",
+      "x": 51.5,
+      "y": 70,
+      "w": 24.5,
+      "r": -3,
+      "d": 10,
+      "cast": [
+        "star",
+        "wolf",
+        "president"
+      ],
+      "wide": true,
+      "zoom": 1.19
+    },
+    {
+      "slug": "photos",
+      "x": 79.5,
+      "y": 68,
+      "w": 20.5,
+      "r": 5,
+      "d": -14,
+      "cast": [
+        "president",
+        "wizard",
+        "juice"
+      ],
+      "photo": "east-river.webp",
+      "title": "East River",
+      "note": "35mm"
+    }
+  ],
+  "shelf": [
+    "batido-de-fresa",
+    "legit",
+    "start-a-wave",
+    "chessmate",
+    "wall-street-as-usual",
+    "luca",
+    "bazoingos-bazingies",
+    "trip",
+    "photos",
+    "shot-in-the-dark"
+  ]
+}

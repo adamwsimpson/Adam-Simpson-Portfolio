@@ -1,0 +1,20 @@
+/* The hand-drawn side: puffy headline and brush-lettered page headers.
+   Everything you click (menu, buttons, project rows, tags) stays clean and comes from site.css. */
+@font-face { font-family: "Bagel Fat One"; src: url(../fonts/bagel-fat-one.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Caveat Brush"; src: url(../fonts/caveat-brush.woff2) format("woff2"); font-display: swap; }
+
+:root { --ink: var(--fg); --face: #fff; --side3d: var(--ink); }
+:root.night { --ink: #0b0b0b; --side3d: var(--pop); }
+
+
+/* ---------- brush-lettered headers ---------- */
+.case h1, .about h1, .frame p { font-family: "Caveat Brush", cursive; }
+.case h1 { font-size: clamp(42px, 5vw, 72px); }
+.about h1 { font-size: clamp(37px, 4.8vw, 70px); line-height: 1.05; }
+
+.logo { stroke-width: 20; }
+.intro-screen__logo { stroke-width: 6; }
+
+@keyframes jig { 0%, 100% { rotate: 0deg; } 33% { rotate: 1.6deg; } 66% { rotate: -1.4deg; } }
+.about img { animation: jig .72s steps(1) infinite; }
+
